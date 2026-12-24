@@ -782,6 +782,9 @@
   $("cfg-save").addEventListener("click", function(){
     readConfigForm();
     try{ localStorage.setItem(LS_CFG, JSON.stringify(cfg)); }catch(e){}
+    if(location.search.indexOf("config=1") !== -1){
+      history.replaceState(null, "", location.pathname);
+    }
     state.mode = cfg.defaultMode;
     refreshGuest();
     show("screen-guest");
