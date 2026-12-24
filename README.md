@@ -5,7 +5,9 @@ aparelho fixo na festa (laptop/iPad).
 
 **Convidado** só vê um toggle — *Frame de Natal* ou *Tirinha normal* — tira
 4 fotos com countdown e, no final, escaneia o QR code pra ver e baixar a
-tirinha no próprio celular.
+tirinha no próprio celular. Alternativas na tela final: botão
+*Compartilhar* (folha do sistema — AirDrop no iPad, Mail com anexo etc.) e
+envio por e-mail (abre o Mail do aparelho com o link temporário).
 
 **Configuração (só a Anna):** abra com `?config=1` no final do link, ou
 segure o título da cabine por 2 segundos. Dá pra definir título, textos,

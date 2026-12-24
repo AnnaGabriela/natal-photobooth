@@ -171,6 +171,12 @@
           <div class="qr-slot" id="qr-slot"><div class="qr-wait">gerando QR…</div></div>
           <div class="qr-expiry" id="qr-expiry"></div>
           <button class="btn btn-soft hidden" id="qr-retry">Tentar gerar o QR de novo</button>
+          <h3 style="margin-top:20px;font-size:18px">Outras formas de levar</h3>
+          <button class="btn btn-soft" id="share-btn" style="margin-top:6px">Compartilhar · AirDrop</button>
+          <input type="email" id="email-input" placeholder="e-mail do convidado" autocomplete="off"
+                 style="width:100%;padding:13px 14px;font-size:16px;font-family:inherit;border:2px solid #e0d2b2;border-radius:10px;background:#fff;color:var(--ink);margin-top:12px">
+          <button class="btn btn-soft" id="email-btn" style="margin-top:10px">Enviar por e-mail</button>
+          <div class="qr-expiry" id="email-msg"></div>
         </div>
       </div>
       <button class="btn btn-main" id="next-btn">Próxima foto</button>
@@ -289,7 +295,8 @@
     }catch(e){}
   }
 
-  var state = { mode: cfg.defaultMode, stream:null, shooting:false, customFrame:null, lastStripCanvas:null };
+  var state = { mode: cfg.defaultMode, stream:null, shooting:false, customFrame:null,
+                lastStripCanvas:null, lastStripFile:null, qrUrl:null };
   var frameDataUrl = null;
   try{ frameDataUrl = localStorage.getItem(LS_FRAME); }catch(e){}
   if(frameDataUrl){
@@ -585,11 +592,19 @@
     if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
     var strip = composeStrip(shots, state.mode);
     state.lastStripCanvas = strip;
+    state.qrUrl = null;
     strip.toBlob(function(blob){
       var url = URL.createObjectURL(blob);
       $("strip-img").src = url;
       $("download-btn").href = url;
+      try{ state.lastStripFile = new File([blob], "tirinha-natal.png", {type:"image/png"}); }
+      catch(e){ state.lastStripFile = null; }
+      var canShare = !!(navigator.canShare && state.lastStripFile &&
+                        navigator.canShare({files:[state.lastStripFile]}));
+      $("share-btn").classList.toggle("hidden", !canShare);
     }, "image/png");
+    $("email-input").value = "";
+    $("email-msg").textContent = "";
     $("qr-slot").innerHTML = '<div class="qr-wait">gerando QR…</div>';
     $("qr-expiry").textContent = "";
     $("qr-retry").classList.add("hidden");
@@ -611,6 +626,7 @@
         clearTimeout(timer);
         var data = await resp.json();
         if(!data || !data.data || !data.data.url) throw new Error("sem url");
+        state.qrUrl = data.data.url;
         var qr = qrcode(0, "M");
         qr.addData(data.data.url);
         qr.make();
@@ -627,6 +643,39 @@
     $("qr-slot").innerHTML = '<div class="qr-wait">gerando QR…</div>';
     $("qr-retry").classList.add("hidden");
     uploadForQr(state.lastStripCanvas);
+  });
+  /* compartilhar (AirDrop no iPad, Mail com anexo, WhatsApp…) */
+  $("share-btn").addEventListener("click", async function(){
+    if(!state.lastStripFile) return;
+    try{
+      await navigator.share({
+        files:[state.lastStripFile],
+        title:"Tirinha de Natal",
+        text:"Sua tirinha da Cabine de Natal!"
+      });
+    }catch(e){ /* pessoa cancelou a folha de compartilhamento */ }
+  });
+  /* e-mail: abre o Mail do aparelho com o link temporário da tirinha.
+     O endereço digitado não é salvo nem enviado pra nenhum servidor. */
+  $("email-btn").addEventListener("click", function(){
+    var email = $("email-input").value.trim();
+    var msg = $("email-msg");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      msg.textContent = "Confere o e-mail digitado.";
+      return;
+    }
+    if(!state.qrUrl){
+      msg.textContent = "Espera o QR terminar de gerar — ou usa Compartilhar e escolhe Mail, que anexa a tirinha direto.";
+      return;
+    }
+    var subject = "Sua tirinha de Natal";
+    var body = "Sua tirinha da Cabine de Natal está aqui:\n\n" + state.qrUrl +
+      "\n\nVeja e baixe logo: o link apaga sozinho em " + expiryLabel(cfg.expiry) +
+      ".\n\nFeliz Natal!\n" + (cfg.subtitle || "Anna & Guto");
+    msg.textContent = "Abrindo o Mail… é só tocar em enviar.";
+    location.href = "mailto:" + encodeURIComponent(email) +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
   });
   $("next-btn").addEventListener("click", function(){
     state.mode = cfg.defaultMode;
