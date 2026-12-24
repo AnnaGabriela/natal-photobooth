@@ -384,11 +384,47 @@
     src.connect(filter); filter.connect(g); g.connect(ctx.destination);
     src.start(at);
   }
-  function playShutter(){
+  function playTick(final){
     var ctx = ensureAudio(); if(!ctx) return;
     var t = ctx.currentTime;
-    noiseBurst(ctx, t, 0.05, 3200, 0.5);
-    noiseBurst(ctx, t + 0.07, 0.07, 1900, 0.65);
+    noiseBurst(ctx, t, 0.03, 3000, 0.2);
+    var osc = ctx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.value = final ? 1760 : 1180;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(final ? 0.2 : 0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.1);
+  }
+  function playFlash(){
+    var ctx = ensureAudio(); if(!ctx) return;
+    var t = ctx.currentTime;
+    /* estouro do flash: descarga aguda + zap caindo */
+    noiseBurst(ctx, t, 0.09, 5200, 0.55);
+    noiseBurst(ctx, t + 0.012, 0.17, 2600, 0.3);
+    var zap = ctx.createOscillator();
+    zap.type = "sawtooth";
+    zap.frequency.setValueAtTime(5200, t);
+    zap.frequency.exponentialRampToValueAtTime(900, t + 0.15);
+    var zg = ctx.createGain();
+    zg.gain.setValueAtTime(0.045, t);
+    zg.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    var zf = ctx.createBiquadFilter();
+    zf.type = "highpass"; zf.frequency.value = 900;
+    zap.connect(zf); zf.connect(zg); zg.connect(ctx.destination);
+    zap.start(t); zap.stop(t + 0.18);
+    /* apitinho de recarga do flash */
+    var whine = ctx.createOscillator();
+    whine.type = "sine";
+    whine.frequency.setValueAtTime(3400, t + 0.14);
+    whine.frequency.exponentialRampToValueAtTime(6800, t + 0.68);
+    var wg = ctx.createGain();
+    wg.gain.setValueAtTime(0.0001, t + 0.14);
+    wg.gain.exponentialRampToValueAtTime(0.016, t + 0.3);
+    wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+    whine.connect(wg); wg.connect(ctx.destination);
+    whine.start(t + 0.14); whine.stop(t + 0.8);
   }
   function playPrintSound(){
     var ctx = ensureAudio(); if(!ctx) return;
@@ -724,18 +760,18 @@
     for(var i=0;i<4;i++){
       $("cam-status").textContent = "Foto " + (i+1) + " de 4";
       count.classList.remove("hidden");
-      for(var n=3;n>=1;n--){ count.textContent = n; await sleep(750); }
+      for(var n=3;n>=1;n--){ count.textContent = n; playTick(n === 1); await sleep(750); }
       count.classList.add("hidden");
       if(cfg.flash){
         /* luz branca ao redor acesa ANTES de capturar */
         flashEl.classList.add("on");
         await sleep(220);
-        playShutter();
+        playFlash();
         shots.push(captureFromVideo());
         await sleep(110);
         flashEl.classList.remove("on");
       } else {
-        playShutter();
+        playFlash();
         shots.push(captureFromVideo());
       }
       $("progress").querySelectorAll("span")[i].classList.add("done");

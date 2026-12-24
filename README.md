@@ -6,7 +6,7 @@ pensado pra rodar num aparelho fixo na festa (iPad).
 **Convidado** escolhe entre os frames de Natal criados pela Anna (até 6)
 ou a tirinha normal, escolhe preto & branco ou colorida, tira 4 fotos com
 countdown — com ring light (moldura branca ao redor do vídeo), flash de
-luz ao redor na captura e som de obturador — e recebe por QR code ou
+luz ao redor na captura, tic-tic no countdown e som de flash — e recebe por QR code ou
 Compartilhar: a tirinha (com animação e som de impressão saindo da
 máquina) ou as 4 fotos separadas (um link só, galeria com baixar uma por
 uma ou todas num .zip). A opção de e-mail está escondida no código.
