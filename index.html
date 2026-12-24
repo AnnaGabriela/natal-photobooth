@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cabine de Natal — Anna &amp; Guto</title>
-<meta name="description" content="Cabine de fotos de Natal: 4 fotos, frame personalizado e QR pra baixar a tirinha no celular.">
+<meta name="description" content="Cabine de fotos de Natal: escolha o frame, tire 4 fotos e receba a tirinha ou as fotos separadas por QR, AirDrop ou e-mail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Special+Elite&display=swap" rel="stylesheet">
@@ -25,43 +25,37 @@
       linear-gradient(160deg, var(--green-2), var(--green) 55%, #0d261e);
     min-height:100dvh; padding:20px 14px 40px;
   }
-  .wrap{max-width:760px;margin:0 auto}
-  .card{
-    background:var(--cream-2); border-radius:18px; padding:26px 22px 30px;
-    box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(43,33,24,.08);
-  }
+  .wrap{max-width:820px;margin:0 auto}
+  .card{background:var(--cream-2);border-radius:18px;padding:26px 22px 30px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(43,33,24,.08)}
   .lights{display:flex;justify-content:space-between;padding:2px 6px 14px}
   .lights span{width:11px;height:11px;border-radius:50%;box-shadow:0 0 10px 2px currentColor}
   .lights span:nth-child(4n+1){background:#e0524a;color:#e0524a}
   .lights span:nth-child(4n+2){background:#e9b949;color:#e9b949}
   .lights span:nth-child(4n+3){background:#4caf7d;color:#4caf7d}
   .lights span:nth-child(4n+4){background:#f3e5c3;color:#f3e5c3}
-  h1{
-    font-family:'Fraunces',Georgia,serif; font-weight:700; text-align:center;
-    font-size:clamp(36px,9vw,54px); line-height:1.05; margin:4px 0 6px; color:var(--green);
-    user-select:none; -webkit-user-select:none; cursor:default;
-  }
-  h1 em{color:var(--red); font-style:italic}
-  .sub{text-align:center; font-family:'Special Elite',monospace; letter-spacing:.14em;
-    font-size:13px; text-transform:uppercase; color:#7a6a52; margin:0 0 20px}
-  h2{font-family:'Fraunces',Georgia,serif;font-size:18px;margin:20px 0 10px;color:var(--green)}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:700;text-align:center;
+    font-size:clamp(36px,9vw,54px);line-height:1.05;margin:4px 0 6px;color:var(--green);
+    user-select:none;-webkit-user-select:none}
+  h1 em{color:var(--red);font-style:italic}
+  .sub{text-align:center;font-family:'Special Elite',monospace;letter-spacing:.14em;
+    font-size:13px;text-transform:uppercase;color:#7a6a52;margin:0 0 20px}
+  h2{font-family:'Fraunces',Georgia,serif;font-size:19px;margin:22px 0 10px;color:var(--green);text-align:center}
   .hidden{display:none !important}
-  /* guest toggle */
+  /* segmented toggle */
   .toggle{display:flex;background:var(--cream);border:2px solid #e0d2b2;border-radius:999px;padding:5px;max-width:520px;margin:0 auto}
-  .toggle button{
-    flex:1;border:none;background:transparent;border-radius:999px;padding:14px 10px;cursor:pointer;
-    font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:700;color:#8a7a5e;transition:all .15s;
-  }
+  .toggle button{flex:1;border:none;background:transparent;border-radius:999px;padding:13px 10px;cursor:pointer;
+    font-family:'Fraunces',Georgia,serif;font-size:17px;font-weight:700;color:#8a7a5e;transition:all .15s}
   .toggle button[aria-pressed="true"]{background:var(--green);color:var(--cream);box-shadow:0 4px 14px rgba(20,52,42,.35)}
-  .toggle button[aria-pressed="true"].opt-natal{background:var(--red);box-shadow:0 4px 14px rgba(143,42,36,.4)}
-  .preview-wrap{text-align:center;margin:20px 0 4px}
-  .preview-wrap canvas{height:min(340px,52vh);width:auto;border-radius:6px;box-shadow:0 12px 30px rgba(43,33,24,.3);transform:rotate(-1.2deg)}
-  .preview-label{font-size:13px;color:#8a7a5e;margin-top:10px;font-family:'Special Elite',monospace;letter-spacing:.1em;text-transform:uppercase}
-  .btn{
-    display:block;width:100%;border:none;border-radius:14px;padding:17px 18px;margin-top:16px;
+  /* frame picker */
+  .frame-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;max-width:680px;margin:0 auto}
+  .frame-card{background:#fff;border:3px solid #e0d2b2;border-radius:14px;padding:10px 8px 12px;cursor:pointer;
+    font-family:'Fraunces',Georgia,serif;font-size:15.5px;font-weight:700;color:#8a7a5e;text-align:center;transition:all .15s}
+  .frame-card canvas{height:230px;width:auto;max-width:100%;border-radius:4px;box-shadow:0 6px 16px rgba(43,33,24,.25);display:block;margin:0 auto 9px}
+  .frame-card[aria-pressed="true"]{border-color:var(--red);color:var(--red-2);box-shadow:0 0 0 3px rgba(179,55,47,.25);transform:translateY(-2px)}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:17px 18px;margin-top:16px;
     font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;cursor:pointer;
-    transition:transform .1s; text-align:center; text-decoration:none;
-  }
+    transition:transform .1s;text-align:center;text-decoration:none}
   .btn:active{transform:scale(.985)}
   .btn-main{background:linear-gradient(180deg,#c8453c,var(--red-2));color:#fff8ec;box-shadow:0 8px 22px rgba(143,42,36,.4)}
   .btn-ghost{background:transparent;color:var(--green);border:2px solid var(--green);font-size:17px;padding:13px}
@@ -85,19 +79,29 @@
   .progress span.done{background:var(--red);border-color:var(--red)}
   .cam-status{text-align:center;font-family:'Special Elite',monospace;letter-spacing:.1em;font-size:15px;color:#7a6a52;margin:8px 0 0;text-transform:uppercase}
   /* result */
-  .result-title{font-family:'Fraunces',Georgia,serif;text-align:center;font-size:32px;color:var(--green);margin:2px 0 18px}
-  .result-flex{display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+  .result-title{font-family:'Fraunces',Georgia,serif;text-align:center;font-size:32px;color:var(--green);margin:2px 0 16px}
+  .result-flex{display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin-top:20px}
   .strip-img{display:block;height:min(560px,68vh);width:auto;border-radius:6px;box-shadow:0 14px 36px rgba(43,33,24,.35);transform:rotate(-1.2deg)}
-  .qr-box{background:var(--cream);border:2px solid #e0d2b2;border-radius:16px;padding:22px 20px;text-align:center;width:min(320px,90vw)}
+  .singles-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(430px,92vw)}
+  .single-cell{text-align:center}
+  .single-cell img{width:100%;border-radius:8px;box-shadow:0 8px 20px rgba(43,33,24,.3);display:block}
+  .single-cell a{display:inline-block;margin-top:7px;font-size:13.5px;color:var(--red);font-weight:bold;text-decoration:none}
+  .qr-box{background:var(--cream);border:2px solid #e0d2b2;border-radius:16px;padding:22px 20px;text-align:center;width:min(340px,92vw)}
   .qr-box h3{font-family:'Fraunces',Georgia,serif;color:var(--green);font-size:22px;margin:0 0 6px}
   .qr-box p{color:#7a6a52;font-size:14px;margin:0 0 14px;line-height:1.5}
-  .qr-slot{width:238px;height:238px;margin:0 auto;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .qr-slot{width:238px;min-height:238px;margin:0 auto;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .qr-slot svg{width:100%;height:100%}
-  .qr-wait{color:#8a7a5e;font-family:'Special Elite',monospace;font-size:14px;letter-spacing:.08em;padding:20px}
-  .qr-expiry{font-size:12.5px;color:#8a7a5e;margin-top:12px}
+  .qr-wait{color:#8a7a5e;font-family:'Special Elite',monospace;font-size:14px;letter-spacing:.08em;padding:20px;line-height:1.7}
+  .qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;padding:12px}
+  .qr-cell{text-align:center;font-size:12.5px;color:#7a6a52;font-family:'Special Elite',monospace}
+  .qr-cell svg{width:100%;height:auto;border:1px solid #eee;border-radius:6px}
+  .qr-expiry{font-size:12.5px;color:#8a7a5e;margin-top:12px;line-height:1.5}
+  .email-input{width:100%;padding:13px 14px;font-size:16px;font-family:inherit;border:2px solid #e0d2b2;border-radius:10px;background:#fff;color:var(--ink);margin-top:12px}
   /* config */
   .config-head{text-align:center}
   .config-head h1{font-size:34px}
+  .config-head + .note{text-align:left}
+  #screen-config h2{text-align:left}
   .opts{display:flex;gap:10px}
   .opt{flex:1;border:2px solid #e0d2b2;background:#fff;border-radius:12px;padding:12px 8px;
     font-family:inherit;font-size:15px;cursor:pointer;text-align:center;color:var(--ink)}
@@ -111,11 +115,13 @@
   input[type="text"],select{width:100%;padding:12px 14px;font-size:16px;font-family:inherit;border:2px solid #e0d2b2;border-radius:10px;background:#fff;color:var(--ink)}
   input[type="text"]:focus,select:focus{outline:none;border-color:var(--gold)}
   .checks{display:flex;gap:10px;flex-wrap:wrap}
-  .checks label{flex:1;min-width:120px;display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #e0d2b2;border-radius:12px;padding:13px 14px;font-size:15px;cursor:pointer}
+  .checks label{flex:1;min-width:110px;display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #e0d2b2;border-radius:12px;padding:13px 14px;font-size:15px;cursor:pointer}
   .checks input{width:20px;height:20px;accent-color:var(--red)}
-  .config-preview{text-align:center;margin-top:22px}
-  .config-preview canvas{height:380px;width:auto;border-radius:6px;box-shadow:0 12px 30px rgba(43,33,24,.3)}
-  .saved-msg{text-align:center;color:var(--green-2);font-weight:bold;margin-top:14px;min-height:20px}
+  details.frame-slot{border:2px solid #e0d2b2;border-radius:14px;background:#fffdf6;padding:6px 16px 18px;margin-top:14px}
+  details.frame-slot summary{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:700;color:var(--green);cursor:pointer;padding:12px 2px}
+  .slot-preview{text-align:center;margin-top:16px}
+  .slot-preview canvas{height:320px;width:auto;border-radius:6px;box-shadow:0 10px 26px rgba(43,33,24,.3)}
+  .saved-msg{text-align:center;color:var(--green-2);font-weight:bold;margin-top:14px;min-height:20px;line-height:1.5;word-break:break-all}
   footer{text-align:center;color:rgba(247,239,221,.65);font-size:12.5px;margin-top:18px;font-family:'Special Elite',monospace;letter-spacing:.12em}
 </style>
 </head>
@@ -129,21 +135,20 @@
       <h1 id="guest-title">Cabine de <em>Natal</em></h1>
       <p class="sub" id="guest-subtitle">Anna &amp; Guto · 24.12.2026 · NYC</p>
 
-      <div class="toggle" id="mode-toggle" role="group" aria-label="Estilo da tirinha">
-        <button class="opt-natal" data-mode="natal" aria-pressed="true">Frame de Natal</button>
-        <button data-mode="normal" aria-pressed="false">Tirinha normal</button>
+      <h2>Escolha o frame</h2>
+      <div class="frame-grid" id="frame-grid"></div>
+
+      <h2>Foto</h2>
+      <div class="toggle" id="filter-toggle" role="group" aria-label="Filtro">
+        <button data-filter="bw" aria-pressed="true">Preto &amp; branco</button>
+        <button data-filter="color" aria-pressed="false">Colorida</button>
       </div>
 
-      <div class="preview-wrap">
-        <canvas id="guest-preview" width="880" height="2700"></canvas>
-        <div class="preview-label" id="preview-label">assim vai ficar sua tirinha</div>
-      </div>
-
-      <button class="btn btn-main" id="start-btn">Começar · 4 fotos</button>
+      <button class="btn btn-main" id="start-btn" style="margin-top:26px">Começar · 4 fotos</button>
       <button class="small-link" id="upload-btn">sem câmera? enviar fotos</button>
       <input type="file" id="photos-input" accept="image/*" multiple class="hidden">
       <div class="error hidden" id="home-error"></div>
-      <p class="note">No final aparece um QR code pra você ver e baixar a tirinha no seu celular.</p>
+      <p class="note">No final você recebe por QR code, AirDrop ou e-mail — a tirinha ou as fotos separadas, você escolhe.</p>
     </section>
 
     <!-- CAMERA -->
@@ -162,25 +167,29 @@
 
     <!-- RESULT -->
     <section id="screen-result" class="hidden">
-      <p class="result-title">Sua tirinha!</p>
+      <p class="result-title">Suas fotos!</p>
+      <div class="toggle" id="result-toggle" role="group" aria-label="Formato">
+        <button data-tab="strip" aria-pressed="true">Tirinha</button>
+        <button data-tab="singles" aria-pressed="false">Fotos separadas</button>
+      </div>
       <div class="result-flex">
         <img class="strip-img" id="strip-img" alt="Tirinha de fotos">
+        <div class="singles-grid hidden" id="singles-grid"></div>
         <div class="qr-box">
-          <h3>Leva no seu celular</h3>
-          <p>Escaneie o QR pra ver e baixar sua tirinha.</p>
+          <h3 id="qr-title">Leva no seu celular</h3>
+          <p id="qr-desc">Escaneie o QR pra ver e baixar sua tirinha.</p>
           <div class="qr-slot" id="qr-slot"><div class="qr-wait">gerando QR…</div></div>
           <div class="qr-expiry" id="qr-expiry"></div>
           <button class="btn btn-soft hidden" id="qr-retry">Tentar gerar o QR de novo</button>
           <h3 style="margin-top:20px;font-size:18px">Outras formas de levar</h3>
           <button class="btn btn-soft" id="share-btn" style="margin-top:6px">Compartilhar · AirDrop</button>
-          <input type="email" id="email-input" placeholder="e-mail do convidado" autocomplete="off"
-                 style="width:100%;padding:13px 14px;font-size:16px;font-family:inherit;border:2px solid #e0d2b2;border-radius:10px;background:#fff;color:var(--ink);margin-top:12px">
+          <input type="email" class="email-input" id="email-input" placeholder="e-mail do convidado" autocomplete="off">
           <button class="btn btn-soft" id="email-btn" style="margin-top:10px">Enviar por e-mail</button>
           <div class="qr-expiry" id="email-msg"></div>
         </div>
       </div>
       <button class="btn btn-main" id="next-btn">Próxima foto</button>
-      <a class="btn btn-soft" id="download-btn" download="tirinha-natal.png">Baixar aqui neste aparelho</a>
+      <a class="btn btn-soft" id="download-btn" download="tirinha-natal.png">Baixar a tirinha aqui neste aparelho</a>
     </section>
 
     <!-- CONFIG (Anna) -->
@@ -189,73 +198,42 @@
         <h1>Configuração</h1>
         <p class="sub">só você · fica salvo neste aparelho</p>
       </div>
-      <p class="note" style="text-align:left;margin:0 0 6px">
-        Configure no aparelho que vai ficar na festa. Os convidados só veem o toggle
-        “Frame de Natal / Tirinha normal”. Pra voltar aqui depois: segure o título da cabine
-        por 2 segundos, ou abra o link com <b>?config=1</b> no final.
+      <p class="note">
+        Você cria até 3 frames de Natal aqui embaixo. O convidado escolhe entre os frames
+        ativados e a tirinha normal, e também escolhe preto &amp; branco ou colorida.
+        Pra voltar aqui: segure o título da cabine por 2 segundos, ou abra o link com <b>?config=1</b>.
       </p>
 
       <label class="txt" for="cfg-title">Título da cabine</label>
       <input type="text" id="cfg-title" maxlength="40">
       <label class="txt" for="cfg-subtitle">Subtítulo</label>
       <input type="text" id="cfg-subtitle" maxlength="50">
-      <label class="txt" for="cfg-strip-title">Texto da tirinha</label>
-      <input type="text" id="cfg-strip-title" maxlength="34">
-      <label class="txt" for="cfg-strip-date">Linha de baixo da tirinha</label>
-      <input type="text" id="cfg-strip-date" maxlength="40">
 
-      <h2>Frame de Natal</h2>
-      <div class="opts" id="cfg-theme">
-        <button class="opt" data-theme="vermelho"><span class="swatch sw-vermelho"></span>Clássico vermelho</button>
-        <button class="opt" data-theme="verde"><span class="swatch sw-verde"></span>Verde pinheiro</button>
-        <button class="opt" data-theme="dourado"><span class="swatch sw-dourado"></span>Vintage dourado</button>
-      </div>
+      <h2>Seus frames de Natal</h2>
+      <div id="cfg-frames"></div>
 
-      <h2>Ícones e enfeites</h2>
-      <div class="checks">
-        <label><input type="checkbox" id="cfg-lights"> Luzinhas</label>
-        <label><input type="checkbox" id="cfg-stars"> Estrelas</label>
-        <label><input type="checkbox" id="cfg-snow"> Neve</label>
-      </div>
-
-      <label class="txt">Frame próprio (PNG transparente, cobre a tirinha inteira e substitui tema, texto e ícones)</label>
-      <div class="opts">
-        <button class="opt" id="cfg-frame-btn">Enviar meu frame</button>
-        <button class="opt hidden" id="cfg-frame-remove">Remover frame próprio</button>
-      </div>
-      <input type="file" id="cfg-frame-input" accept="image/png,image/webp" class="hidden">
-      <p class="note" id="cfg-frame-name" style="text-align:left"></p>
-
-      <h2>Filtro das fotos</h2>
+      <h2>Foto começa em</h2>
       <div class="opts" id="cfg-filter">
         <button class="opt" data-filter="bw">Preto &amp; branco</button>
-        <button class="opt" data-filter="color">Colorida vintage</button>
+        <button class="opt" data-filter="color">Colorida</button>
       </div>
 
-      <h2>Toggle começa em</h2>
-      <div class="opts" id="cfg-default-mode">
-        <button class="opt" data-mode="natal">Frame de Natal</button>
-        <button class="opt" data-mode="normal">Tirinha normal</button>
-      </div>
+      <h2>Frame começa selecionado</h2>
+      <div class="opts" id="cfg-default-frame"></div>
 
-      <label class="txt" for="cfg-expiry">Link do QR apaga depois de</label>
+      <label class="txt" for="cfg-expiry">Link do QR / e-mail apaga depois de</label>
       <select id="cfg-expiry">
         <option value="3600">1 hora</option>
         <option value="21600">6 horas</option>
         <option value="86400">24 horas</option>
         <option value="172800">48 horas</option>
       </select>
-      <p class="note" style="text-align:left">A tirinha sobe pra um link temporário e sem listagem (tmpfiles.org), só acessível por quem escaneia o QR, e é apagada sozinha no prazo acima.</p>
-
-      <div class="config-preview">
-        <canvas id="cfg-preview" width="880" height="2700"></canvas>
-        <div class="preview-label">prévia do frame de natal</div>
-      </div>
+      <p class="note" style="text-align:left">As fotos sobem pra links temporários e sem listagem (tmpfiles.org), só acessíveis por quem tem o QR ou o e-mail, e são apagadas sozinhas no prazo acima. AirDrop e download local não sobem nada.</p>
 
       <button class="btn btn-main" id="cfg-save">Salvar e voltar pra cabine</button>
       <div class="saved-msg" id="cfg-saved"></div>
       <button class="btn btn-soft" id="cfg-copy-link">Copiar link com esta configuração</button>
-      <p class="note">Use esse link pra abrir a mesma configuração em outro aparelho (o frame próprio em PNG não vai no link — envie ele de novo lá).</p>
+      <p class="note">Use esse link pra abrir a mesma configuração em outro aparelho (frames próprios em PNG não vão no link — envie de novo lá).</p>
       <button class="small-link" id="cfg-reset">restaurar padrão</button>
     </section>
   </div>
@@ -267,43 +245,83 @@
 (function(){
   "use strict";
 
+  function defaultFrames(){
+    return [
+      { id:"frame1", name:"Clássico vermelho", enabled:true, theme:"vermelho",
+        stripTitle:"Natal Anna & Guto", stripDate:"24 · 12 · 2026 · Nova York",
+        lights:true, stars:true, snow:true },
+      { id:"frame2", name:"Verde pinheiro", enabled:true, theme:"verde",
+        stripTitle:"Natal Anna & Guto", stripDate:"24 · 12 · 2026 · Nova York",
+        lights:true, stars:true, snow:true },
+      { id:"frame3", name:"Vintage dourado", enabled:true, theme:"dourado",
+        stripTitle:"Natal Anna & Guto", stripDate:"24 · 12 · 2026 · Nova York",
+        lights:true, stars:true, snow:true }
+    ];
+  }
   var DEFAULTS = {
     title:"Cabine de Natal", subtitle:"Anna & Guto · 24.12.2026 · NYC",
-    stripTitle:"Natal Anna & Guto", stripDate:"24 · 12 · 2026 · Nova York",
-    theme:"vermelho", filter:"bw", lights:true, stars:true, snow:true,
-    defaultMode:"natal", expiry:86400
+    filterDefault:"bw", defaultFrame:"frame1", expiry:86400, frames:defaultFrames()
   };
   var THEMES = {
     vermelho:{ bg:"#f7efdd", ink:"#8f2a24", accent:"#b3372f", sub:"#7a6a52", line:"#d9c69a" },
     verde:   { bg:"#1d4a3a", ink:"#f7efdd", accent:"#e9b949", sub:"#cfe0d2", line:"#c49a3f" },
     dourado: { bg:"#f3e7cd", ink:"#6e5220", accent:"#c49a3f", sub:"#8a734a", line:"#c49a3f" }
   };
-  var LS_CFG = "cabine-natal-config-v2", LS_FRAME = "cabine-natal-frame-v2";
+  var LS_CFG = "cabine-natal-config-v3";
+  var LS_FRAME_PREFIX = "cabine-natal-frameimg-";
 
-  var cfg = Object.assign({}, DEFAULTS);
+  function normalizeCfg(raw){
+    var c = Object.assign({}, DEFAULTS, raw || {});
+    var frames = defaultFrames();
+    if(raw && Array.isArray(raw.frames)){
+      frames = frames.map(function(def, i){
+        return Object.assign({}, def, raw.frames[i] || {}, {id:def.id});
+      });
+    } else if(raw && raw.theme){
+      /* migração da v2: um frame só */
+      frames[0] = Object.assign({}, frames[0], {
+        theme: raw.theme, stripTitle: raw.stripTitle || frames[0].stripTitle,
+        stripDate: raw.stripDate || frames[0].stripDate,
+        lights: raw.lights !== false, stars: raw.stars !== false, snow: raw.snow !== false
+      });
+      if(raw.filter) c.filterDefault = raw.filter;
+      if(raw.defaultMode === "normal") c.defaultFrame = "normal";
+    }
+    c.frames = frames;
+    return c;
+  }
+
+  var cfg = normalizeCfg(null);
   try{
     var saved = JSON.parse(localStorage.getItem(LS_CFG) || "null");
-    if(saved) cfg = Object.assign({}, DEFAULTS, saved);
+    if(saved) cfg = normalizeCfg(saved);
   }catch(e){}
-  /* config via link: #c=... */
   if(location.hash.indexOf("#c=") === 0){
     try{
-      var fromLink = JSON.parse(decodeURIComponent(atob(location.hash.slice(3))));
-      cfg = Object.assign({}, DEFAULTS, fromLink);
+      cfg = normalizeCfg(JSON.parse(decodeURIComponent(atob(location.hash.slice(3)))));
       localStorage.setItem(LS_CFG, JSON.stringify(cfg));
       history.replaceState(null, "", location.pathname + location.search);
     }catch(e){}
   }
 
-  var state = { mode: cfg.defaultMode, stream:null, shooting:false, customFrame:null,
-                lastStripCanvas:null, lastStripFile:null, qrUrl:null };
-  var frameDataUrl = null;
-  try{ frameDataUrl = localStorage.getItem(LS_FRAME); }catch(e){}
-  if(frameDataUrl){
-    var fimg = new Image();
-    fimg.onload = function(){ state.customFrame = fimg; refreshGuest(); };
-    fimg.src = frameDataUrl;
-  }
+  var state = {
+    frameId: cfg.defaultFrame, filter: cfg.filterDefault,
+    stream:null, shooting:false,
+    frameImages:{},           /* frameId -> Image (PNG próprio) */
+    shots:null, stripCanvas:null, stripFile:null, stripUrl:null,
+    singleCanvases:[], singleFiles:[], singleUrls:null, singlesState:"idle",
+    resultTab:"strip"
+  };
+
+  cfg.frames.forEach(function(f){
+    var dataUrl = null;
+    try{ dataUrl = localStorage.getItem(LS_FRAME_PREFIX + f.id); }catch(e){}
+    if(dataUrl){
+      var img = new Image();
+      img.onload = function(){ state.frameImages[f.id] = img; refreshGuest(); };
+      img.src = dataUrl;
+    }
+  });
 
   function $(id){ return document.getElementById(id); }
   function show(id){
@@ -319,8 +337,13 @@
     if(sec <= 86400) return "24 horas";
     return "48 horas";
   }
+  function frameById(id){
+    for(var i=0;i<cfg.frames.length;i++) if(cfg.frames[i].id === id) return cfg.frames[i];
+    return null;
+  }
+  function enabledFrames(){ return cfg.frames.filter(function(f){ return f.enabled; }); }
 
-  /* ---------- strip composition ---------- */
+  /* ---------- composição ---------- */
   function drawStar(ctx, x, y, r, color){
     ctx.save(); ctx.fillStyle = color; ctx.beginPath();
     for(var i=0;i<10;i++){
@@ -350,26 +373,32 @@
     }
     ctx.restore();
   }
+  function filterCss(filter){
+    return filter === "bw"
+      ? "grayscale(1) contrast(1.12) brightness(1.04) sepia(.18)"
+      : "saturate(1.1) contrast(1.05) brightness(1.02) sepia(.22)";
+  }
 
-  function composeStrip(shots, mode, target){
-    var theme = THEMES[cfg.theme] || THEMES.vermelho;
-    var natal = mode === "natal";
+  /* frame = objeto do frame de Natal, ou null pra tirinha normal */
+  function composeStrip(shots, frame, filter, target){
+    var theme = frame ? (THEMES[frame.theme] || THEMES.vermelho) : null;
+    var customImg = frame ? state.frameImages[frame.id] : null;
     var W = 880;
-    var pad = natal ? 60 : 45, gap = natal ? 30 : 24;
+    var pad = frame ? 60 : 45, gap = frame ? 30 : 24;
     var photoW = W - pad*2, photoH = photoW*3/4;
     var headerH, footerH;
-    if(!natal){ headerH = 45; footerH = 45; }
-    else if(state.customFrame){ headerH = 70; footerH = 70; }
+    if(!frame){ headerH = 45; footerH = 45; }
+    else if(customImg){ headerH = 70; footerH = 70; }
     else { headerH = 210; footerH = 230; }
     var H = Math.round(headerH + photoH*4 + gap*3 + footerH);
 
     var c = target || document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    ctx.fillStyle = natal ? theme.bg : "#ffffff";
+    ctx.fillStyle = frame ? theme.bg : "#ffffff";
     ctx.fillRect(0,0,W,H);
 
-    if(natal && cfg.snow && !state.customFrame){
+    if(frame && frame.snow && !customImg){
       ctx.save(); ctx.fillStyle = theme.sub; ctx.globalAlpha = .35;
       var seed = 42;
       var rnd = function(){ seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648; };
@@ -377,33 +406,30 @@
       ctx.restore();
     }
 
-    var filterCss = cfg.filter === "bw"
-      ? "grayscale(1) contrast(1.12) brightness(1.04) sepia(.18)"
-      : "saturate(1.1) contrast(1.05) brightness(1.02) sepia(.22)";
     for(var i=0;i<4;i++){
       var y = headerH + i*(photoH+gap);
-      if(natal){
+      if(frame){
         ctx.save();
         ctx.shadowColor = "rgba(43,33,24,.3)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
         ctx.fillStyle = "#fff"; ctx.fillRect(pad-8, y-8, photoW+16, photoH+16);
         ctx.restore();
       }
       ctx.save();
-      try{ ctx.filter = filterCss; }catch(e){}
+      try{ ctx.filter = filterCss(filter); }catch(e){}
       ctx.drawImage(shots[i], pad, y, photoW, photoH);
       ctx.restore();
-      ctx.strokeStyle = natal ? theme.line : "#e4e4e4"; ctx.lineWidth = 2;
-      ctx.strokeRect(natal ? pad-8 : pad, natal ? y-8 : y,
-                     natal ? photoW+16 : photoW, natal ? photoH+16 : photoH);
+      ctx.strokeStyle = frame ? theme.line : "#e4e4e4"; ctx.lineWidth = 2;
+      ctx.strokeRect(frame ? pad-8 : pad, frame ? y-8 : y,
+                     frame ? photoW+16 : photoW, frame ? photoH+16 : photoH);
     }
 
-    if(natal && state.customFrame){
-      ctx.drawImage(state.customFrame, 0, 0, W, H);
-    } else if(natal){
-      if(cfg.lights) drawLights(ctx, W, 46);
+    if(frame && customImg){
+      ctx.drawImage(customImg, 0, 0, W, H);
+    } else if(frame){
+      if(frame.lights) drawLights(ctx, W, 46);
       ctx.textAlign = "center";
       ctx.fillStyle = theme.ink;
-      var title = cfg.stripTitle || "";
+      var title = frame.stripTitle || "";
       var size = 64;
       ctx.font = "italic 700 " + size + "px Fraunces, Georgia, serif";
       while(ctx.measureText(title).width > W-140 && size > 30){
@@ -411,15 +437,15 @@
         ctx.font = "italic 700 " + size + "px Fraunces, Georgia, serif";
       }
       ctx.fillText(title, W/2, 168);
-      if(cfg.stars){
+      if(frame.stars){
         drawStar(ctx, 86, 148, 17, theme.accent);
         drawStar(ctx, W-86, 148, 17, theme.accent);
       }
       var fy = H - footerH + 92;
-      if(cfg.stars) drawStar(ctx, W/2, fy-38, 20, theme.accent);
+      if(frame.stars) drawStar(ctx, W/2, fy-38, 20, theme.accent);
       ctx.fillStyle = theme.ink;
       ctx.font = "34px 'Special Elite', monospace";
-      if(cfg.stripDate) ctx.fillText(cfg.stripDate, W/2, fy+28);
+      if(frame.stripDate) ctx.fillText(frame.stripDate, W/2, fy+28);
       ctx.fillStyle = theme.sub;
       ctx.font = "italic 500 30px Fraunces, Georgia, serif";
       ctx.fillText("feliz natal!", W/2, fy+82);
@@ -427,9 +453,19 @@
     return c;
   }
 
+  function composeSingle(shot, filter){
+    var c = document.createElement("canvas"); c.width = 960; c.height = 720;
+    var ctx = c.getContext("2d");
+    try{ ctx.filter = filterCss(filter); }catch(e){}
+    ctx.drawImage(shot, 0, 0, 960, 720);
+    return c;
+  }
+
+  var _placeholders = null;
   function placeholderShots(){
+    if(_placeholders) return _placeholders;
     var tones = [["#c8453c","#8f2a24"],["#2e6b52","#14342a"],["#e9b949","#c49a3f"],["#7a4a6b","#4a2c42"]];
-    return tones.map(function(t, idx){
+    _placeholders = tones.map(function(t, idx){
       var c = document.createElement("canvas"); c.width = 960; c.height = 720;
       var ctx = c.getContext("2d");
       var g = ctx.createLinearGradient(0,0,960,720);
@@ -443,9 +479,10 @@
       ctx.fillText("foto " + (idx+1), 480, 120);
       return c;
     });
+    return _placeholders;
   }
 
-  /* ---------- guest screen ---------- */
+  /* ---------- tela do convidado ---------- */
   function refreshGuest(){
     var titleEl = $("guest-title");
     var t = cfg.title || DEFAULTS.title;
@@ -460,19 +497,42 @@
       titleEl.textContent = t;
     }
     $("guest-subtitle").textContent = cfg.subtitle || "";
-    document.querySelectorAll("#mode-toggle button").forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-mode") === state.mode ? "true" : "false");
+
+    var options = enabledFrames().map(function(f){ return {id:f.id, name:f.name, frame:f}; });
+    options.push({id:"normal", name:"Tirinha normal", frame:null});
+    if(!options.some(function(o){ return o.id === state.frameId; })){
+      state.frameId = options[0].id;
+    }
+    var grid = $("frame-grid");
+    grid.innerHTML = "";
+    options.forEach(function(o){
+      var btn = document.createElement("button");
+      btn.className = "frame-card";
+      btn.setAttribute("aria-pressed", o.id === state.frameId ? "true" : "false");
+      btn.setAttribute("data-frame-id", o.id);
+      var canvas = document.createElement("canvas");
+      composeStrip(placeholderShots(), o.frame, state.filter, canvas);
+      btn.appendChild(canvas);
+      btn.appendChild(document.createTextNode(o.name));
+      grid.appendChild(btn);
     });
-    composeStrip(placeholderShots(), state.mode, $("guest-preview"));
+    document.querySelectorAll("#filter-toggle button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === state.filter ? "true" : "false");
+    });
   }
-  $("mode-toggle").addEventListener("click", function(e){
-    var btn = e.target.closest("[data-mode]");
+  $("frame-grid").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-frame-id]");
     if(!btn) return;
-    state.mode = btn.getAttribute("data-mode");
+    state.frameId = btn.getAttribute("data-frame-id");
+    refreshGuest();
+  });
+  $("filter-toggle").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-filter]");
+    if(!btn) return;
+    state.filter = btn.getAttribute("data-filter");
     refreshGuest();
   });
 
-  /* long-press title -> config */
   var pressTimer = null;
   $("guest-title").addEventListener("pointerdown", function(){
     pressTimer = setTimeout(openConfig, 1800);
@@ -487,7 +547,7 @@
     el.classList.remove("hidden");
   }
 
-  /* ---------- camera ---------- */
+  /* ---------- câmera ---------- */
   $("start-btn").addEventListener("click", async function(){
     $("home-error").classList.add("hidden");
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
@@ -556,7 +616,6 @@
     await showResult(shots);
   });
 
-  /* upload fallback */
   $("upload-btn").addEventListener("click", function(){ $("photos-input").click(); });
   $("photos-input").addEventListener("change", async function(){
     var files = Array.prototype.slice.call(this.files || []).slice(0,4);
@@ -587,76 +646,201 @@
     });
   }
 
-  /* ---------- result + QR ---------- */
+  /* ---------- resultado ---------- */
+  function canvasBlob(canvas, type, quality){
+    return new Promise(function(resolve){ canvas.toBlob(resolve, type, quality); });
+  }
   async function showResult(shots){
     if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
-    var strip = composeStrip(shots, state.mode);
-    state.lastStripCanvas = strip;
-    state.qrUrl = null;
-    strip.toBlob(function(blob){
-      var url = URL.createObjectURL(blob);
-      $("strip-img").src = url;
-      $("download-btn").href = url;
-      try{ state.lastStripFile = new File([blob], "tirinha-natal.png", {type:"image/png"}); }
-      catch(e){ state.lastStripFile = null; }
-      var canShare = !!(navigator.canShare && state.lastStripFile &&
-                        navigator.canShare({files:[state.lastStripFile]}));
-      $("share-btn").classList.toggle("hidden", !canShare);
-    }, "image/png");
+    state.shots = shots;
+    state.stripUrl = null;
+    state.singleUrls = null;
+    state.singlesState = "idle";
+    state.resultTab = "strip";
+
+    var frame = state.frameId === "normal" ? null : frameById(state.frameId);
+    var strip = composeStrip(shots, frame, state.filter);
+    state.stripCanvas = strip;
+    var stripBlob = await canvasBlob(strip, "image/png");
+    var stripObjUrl = URL.createObjectURL(stripBlob);
+    $("strip-img").src = stripObjUrl;
+    $("download-btn").href = stripObjUrl;
+    try{ state.stripFile = new File([stripBlob], "tirinha-natal.png", {type:"image/png"}); }
+    catch(e){ state.stripFile = null; }
+
+    /* fotos separadas */
+    state.singleCanvases = shots.map(function(s){ return composeSingle(s, state.filter); });
+    state.singleFiles = [];
+    var grid = $("singles-grid");
+    grid.innerHTML = "";
+    for(var i=0;i<4;i++){
+      var blob = await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.95);
+      var objUrl = URL.createObjectURL(blob);
+      try{ state.singleFiles.push(new File([blob], "foto-" + (i+1) + ".jpg", {type:"image/jpeg"})); }
+      catch(e){}
+      var cell = document.createElement("div");
+      cell.className = "single-cell";
+      var img = document.createElement("img");
+      img.src = objUrl;
+      img.alt = "Foto " + (i+1);
+      var a = document.createElement("a");
+      a.href = objUrl;
+      a.download = "foto-" + (i+1) + ".jpg";
+      a.textContent = "Baixar foto " + (i+1);
+      cell.appendChild(img);
+      cell.appendChild(a);
+      grid.appendChild(cell);
+    }
+
     $("email-input").value = "";
     $("email-msg").textContent = "";
-    $("qr-slot").innerHTML = '<div class="qr-wait">gerando QR…</div>';
-    $("qr-expiry").textContent = "";
-    $("qr-retry").classList.add("hidden");
+    setResultTab("strip");
     show("screen-result");
-    uploadForQr(strip);
+    uploadStripForQr();
   }
 
-  function uploadForQr(strip){
-    strip.toBlob(async function(blob){
-      try{
-        var fd = new FormData();
-        fd.append("file", blob, "tirinha-natal.jpg");
-        fd.append("expire", String(cfg.expiry));
-        var ctrl = new AbortController();
-        var timer = setTimeout(function(){ ctrl.abort(); }, 45000);
-        var resp = await fetch("https://tmpfiles.org/api/v1/upload", {
-          method:"POST", body:fd, signal:ctrl.signal
-        });
-        clearTimeout(timer);
-        var data = await resp.json();
-        if(!data || !data.data || !data.data.url) throw new Error("sem url");
-        state.qrUrl = data.data.url;
-        var qr = qrcode(0, "M");
-        qr.addData(data.data.url);
-        qr.make();
-        $("qr-slot").innerHTML = qr.createSvgTag({cellSize:6, margin:14, scalable:true});
-        $("qr-expiry").textContent = "O link apaga sozinho em " + expiryLabel(cfg.expiry) + ". Baixe antes disso!";
-      }catch(err){
-        $("qr-slot").innerHTML = '<div class="qr-wait">não consegui gerar o QR agora.<br>Use “Baixar aqui neste aparelho”.</div>';
-        $("qr-retry").classList.remove("hidden");
+  function setResultTab(tab){
+    state.resultTab = tab;
+    document.querySelectorAll("#result-toggle button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-tab") === tab ? "true" : "false");
+    });
+    $("strip-img").classList.toggle("hidden", tab !== "strip");
+    $("singles-grid").classList.toggle("hidden", tab !== "singles");
+    $("download-btn").classList.toggle("hidden", tab !== "strip");
+    $("qr-desc").textContent = tab === "strip"
+      ? "Escaneie o QR pra ver e baixar sua tirinha."
+      : "Escaneie cada QR pra ver e baixar a foto no seu celular.";
+    updateShareVisibility();
+    renderQrArea();
+    if(tab === "singles" && state.singlesState === "idle"){
+      uploadSinglesForQr();
+    }
+  }
+  $("result-toggle").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-tab]");
+    if(!btn) return;
+    setResultTab(btn.getAttribute("data-tab"));
+  });
+
+  function qrSvg(url){
+    var qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    return qr.createSvgTag({cellSize:6, margin:14, scalable:true});
+  }
+  function renderQrArea(){
+    var slot = $("qr-slot"), expiry = $("qr-expiry"), retry = $("qr-retry");
+    if(state.resultTab === "strip"){
+      if(state.stripUrl){
+        slot.innerHTML = qrSvg(state.stripUrl);
+        expiry.textContent = "O link apaga sozinho em " + expiryLabel(cfg.expiry) + ". Baixe antes disso!";
+        retry.classList.add("hidden");
+      } else if(state.stripState === "error"){
+        slot.innerHTML = '<div class="qr-wait">não consegui gerar o QR agora.<br>Use AirDrop, e-mail ou “baixar aqui”.</div>';
+        expiry.textContent = "";
+        retry.classList.remove("hidden");
+      } else {
+        slot.innerHTML = '<div class="qr-wait">gerando QR…</div>';
+        expiry.textContent = "";
+        retry.classList.add("hidden");
       }
-    }, "image/jpeg", 0.92);
+    } else {
+      if(state.singleUrls){
+        var html = '<div class="qr-grid">';
+        state.singleUrls.forEach(function(url, i){
+          html += '<div class="qr-cell">' + qrSvg(url) + "<div>foto " + (i+1) + "</div></div>";
+        });
+        html += "</div>";
+        slot.innerHTML = html;
+        expiry.textContent = "Os links apagam sozinhos em " + expiryLabel(cfg.expiry) + ". Baixe antes disso!";
+        retry.classList.add("hidden");
+      } else if(state.singlesState === "error"){
+        slot.innerHTML = '<div class="qr-wait">não consegui gerar os QRs agora.<br>Use AirDrop ou baixe foto por foto aqui do lado.</div>';
+        expiry.textContent = "";
+        retry.classList.remove("hidden");
+      } else {
+        slot.innerHTML = '<div class="qr-wait">gerando QRs…</div>';
+        expiry.textContent = "";
+        retry.classList.add("hidden");
+      }
+    }
+  }
+
+  async function uploadBlob(blob, filename){
+    var fd = new FormData();
+    fd.append("file", blob, filename);
+    fd.append("expire", String(cfg.expiry));
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 45000);
+    try{
+      var resp = await fetch("https://tmpfiles.org/api/v1/upload", {
+        method:"POST", body:fd, signal:ctrl.signal
+      });
+      var data = await resp.json();
+      if(!data || !data.data || !data.data.url) throw new Error("sem url");
+      return data.data.url;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  async function uploadStripForQr(){
+    state.stripState = "loading";
+    renderQrArea();
+    try{
+      var blob = await canvasBlob(state.stripCanvas, "image/jpeg", 0.92);
+      state.stripUrl = await uploadBlob(blob, "tirinha-natal.jpg");
+      state.stripState = "done";
+    }catch(e){
+      state.stripState = "error";
+    }
+    renderQrArea();
+  }
+  async function uploadSinglesForQr(){
+    state.singlesState = "loading";
+    renderQrArea();
+    try{
+      var urls = [];
+      for(var i=0;i<4;i++){
+        var blob = await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.92);
+        urls.push(await uploadBlob(blob, "foto-" + (i+1) + ".jpg"));
+      }
+      state.singleUrls = urls;
+      state.singlesState = "done";
+    }catch(e){
+      state.singlesState = "error";
+    }
+    renderQrArea();
   }
   $("qr-retry").addEventListener("click", function(){
-    if(!state.lastStripCanvas) return;
-    $("qr-slot").innerHTML = '<div class="qr-wait">gerando QR…</div>';
-    $("qr-retry").classList.add("hidden");
-    uploadForQr(state.lastStripCanvas);
+    if(state.resultTab === "strip") uploadStripForQr();
+    else uploadSinglesForQr();
   });
-  /* compartilhar (AirDrop no iPad, Mail com anexo, WhatsApp…) */
+
+  function currentShareFiles(){
+    return state.resultTab === "strip"
+      ? (state.stripFile ? [state.stripFile] : [])
+      : state.singleFiles;
+  }
+  function updateShareVisibility(){
+    var files = currentShareFiles();
+    var can = !!(navigator.canShare && files.length && navigator.canShare({files:files}));
+    $("share-btn").classList.toggle("hidden", !can);
+    $("share-btn").textContent = state.resultTab === "strip"
+      ? "Compartilhar tirinha · AirDrop"
+      : "Compartilhar as 4 fotos · AirDrop";
+  }
   $("share-btn").addEventListener("click", async function(){
-    if(!state.lastStripFile) return;
+    var files = currentShareFiles();
+    if(!files.length) return;
     try{
       await navigator.share({
-        files:[state.lastStripFile],
-        title:"Tirinha de Natal",
-        text:"Sua tirinha da Cabine de Natal!"
+        files:files,
+        title: state.resultTab === "strip" ? "Tirinha de Natal" : "Fotos de Natal",
+        text:"Suas fotos da Cabine de Natal!"
       });
-    }catch(e){ /* pessoa cancelou a folha de compartilhamento */ }
+    }catch(e){ /* cancelou */ }
   });
-  /* e-mail: abre o Mail do aparelho com o link temporário da tirinha.
-     O endereço digitado não é salvo nem enviado pra nenhum servidor. */
+
   $("email-btn").addEventListener("click", function(){
     var email = $("email-input").value.trim();
     var msg = $("email-msg");
@@ -664,128 +848,214 @@
       msg.textContent = "Confere o e-mail digitado.";
       return;
     }
-    if(!state.qrUrl){
-      msg.textContent = "Espera o QR terminar de gerar — ou usa Compartilhar e escolhe Mail, que anexa a tirinha direto.";
-      return;
+    var subject, body;
+    if(state.resultTab === "strip"){
+      if(!state.stripUrl){
+        msg.textContent = "Espera o QR terminar de gerar — ou usa Compartilhar e escolhe Mail, que anexa a tirinha direto.";
+        return;
+      }
+      subject = "Sua tirinha de Natal";
+      body = "Sua tirinha da Cabine de Natal está aqui:\n\n" + state.stripUrl +
+        "\n\nVeja e baixe logo: o link apaga sozinho em " + expiryLabel(cfg.expiry) + ".";
+    } else {
+      if(!state.singleUrls){
+        msg.textContent = "Espera os QRs terminarem de gerar — ou usa Compartilhar e escolhe Mail, que anexa as 4 fotos direto.";
+        return;
+      }
+      subject = "Suas fotos de Natal";
+      body = "Suas fotos da Cabine de Natal estão aqui:\n\n" +
+        state.singleUrls.map(function(u,i){ return "Foto " + (i+1) + ": " + u; }).join("\n") +
+        "\n\nVeja e baixe logo: os links apagam sozinhos em " + expiryLabel(cfg.expiry) + ".";
     }
-    var subject = "Sua tirinha de Natal";
-    var body = "Sua tirinha da Cabine de Natal está aqui:\n\n" + state.qrUrl +
-      "\n\nVeja e baixe logo: o link apaga sozinho em " + expiryLabel(cfg.expiry) +
-      ".\n\nFeliz Natal!\n" + (cfg.subtitle || "Anna & Guto");
+    body += "\n\nFeliz Natal!\n" + (cfg.subtitle || "Anna & Guto");
     msg.textContent = "Abrindo o Mail… é só tocar em enviar.";
     location.href = "mailto:" + encodeURIComponent(email) +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
   });
+
   $("next-btn").addEventListener("click", function(){
-    state.mode = cfg.defaultMode;
+    state.frameId = cfg.defaultFrame;
+    state.filter = cfg.filterDefault;
     refreshGuest();
     show("screen-guest");
   });
 
-  /* ---------- config ---------- */
-  function setPressed(containerId, attr, value){
-    document.querySelectorAll("#"+containerId+" [data-"+attr+"]").forEach(function(b){
+  /* ---------- configuração ---------- */
+  function setPressed(container, attr, value){
+    container.querySelectorAll("[data-"+attr+"]").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-"+attr) === value ? "true" : "false");
+    });
+  }
+  function buildConfigFrames(){
+    var host = $("cfg-frames");
+    host.innerHTML = "";
+    cfg.frames.forEach(function(frame, idx){
+      var details = document.createElement("details");
+      details.className = "frame-slot";
+      if(idx === 0) details.open = true;
+      details.innerHTML =
+        "<summary>Frame " + (idx+1) + " · <span class='slot-name'></span></summary>" +
+        "<div class='checks' style='margin-top:8px'><label><input type='checkbox' class='f-enabled'> Mostrar este frame pros convidados</label></div>" +
+        "<label class='txt'>Nome que o convidado vê</label>" +
+        "<input type='text' class='f-name' maxlength='30'>" +
+        "<label class='txt'>Tema</label>" +
+        "<div class='opts f-theme'>" +
+          "<button class='opt' data-theme='vermelho'><span class='swatch sw-vermelho'></span>Vermelho</button>" +
+          "<button class='opt' data-theme='verde'><span class='swatch sw-verde'></span>Verde</button>" +
+          "<button class='opt' data-theme='dourado'><span class='swatch sw-dourado'></span>Dourado</button>" +
+        "</div>" +
+        "<label class='txt'>Texto da tirinha</label>" +
+        "<input type='text' class='f-strip-title' maxlength='34'>" +
+        "<label class='txt'>Linha de baixo</label>" +
+        "<input type='text' class='f-strip-date' maxlength='40'>" +
+        "<label class='txt'>Ícones e enfeites</label>" +
+        "<div class='checks'>" +
+          "<label><input type='checkbox' class='f-lights'> Luzinhas</label>" +
+          "<label><input type='checkbox' class='f-stars'> Estrelas</label>" +
+          "<label><input type='checkbox' class='f-snow'> Neve</label>" +
+        "</div>" +
+        "<label class='txt'>Frame próprio (PNG transparente — cobre a tirinha e substitui tema, texto e ícones deste frame)</label>" +
+        "<div class='opts'>" +
+          "<button class='opt f-frame-btn'>Enviar meu PNG</button>" +
+          "<button class='opt f-frame-remove'>Remover PNG</button>" +
+        "</div>" +
+        "<input type='file' class='f-frame-input hidden' accept='image/png,image/webp'>" +
+        "<p class='note f-frame-note' style='text-align:left'></p>" +
+        "<div class='slot-preview'><canvas></canvas></div>";
+      host.appendChild(details);
+
+      var q = function(sel){ return details.querySelector(sel); };
+      q(".slot-name").textContent = frame.name;
+      q(".f-enabled").checked = !!frame.enabled;
+      q(".f-name").value = frame.name;
+      q(".f-strip-title").value = frame.stripTitle;
+      q(".f-strip-date").value = frame.stripDate;
+      q(".f-lights").checked = !!frame.lights;
+      q(".f-stars").checked = !!frame.stars;
+      q(".f-snow").checked = !!frame.snow;
+      setPressed(q(".f-theme"), "theme", frame.theme);
+      q(".f-frame-remove").classList.toggle("hidden", !state.frameImages[frame.id]);
+      q(".f-frame-note").textContent = state.frameImages[frame.id]
+        ? "PNG próprio ativo neste frame." : "";
+
+      function syncFromForm(){
+        frame.enabled = q(".f-enabled").checked;
+        frame.name = q(".f-name").value.trim() || ("Frame " + (idx+1));
+        frame.stripTitle = q(".f-strip-title").value.trim();
+        frame.stripDate = q(".f-strip-date").value.trim();
+        frame.lights = q(".f-lights").checked;
+        frame.stars = q(".f-stars").checked;
+        frame.snow = q(".f-snow").checked;
+        q(".slot-name").textContent = frame.name;
+        composeStrip(placeholderShots(), frame, cfg.filterDefault, q(".slot-preview canvas"));
+        buildDefaultFrameOptions();
+      }
+      details.addEventListener("input", syncFromForm);
+      details.addEventListener("change", syncFromForm);
+      q(".f-theme").addEventListener("click", function(e){
+        var btn = e.target.closest("[data-theme]");
+        if(!btn) return;
+        frame.theme = btn.getAttribute("data-theme");
+        setPressed(q(".f-theme"), "theme", frame.theme);
+        syncFromForm();
+      });
+      q(".f-frame-btn").addEventListener("click", function(){ q(".f-frame-input").click(); });
+      q(".f-frame-input").addEventListener("change", function(){
+        var file = this.files && this.files[0];
+        this.value = "";
+        if(!file) return;
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function(){
+          var scale = Math.min(1, 880 / img.naturalWidth);
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth*scale);
+          c.height = Math.round(img.naturalHeight*scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          var dataUrl = c.toDataURL("image/png");
+          try{ localStorage.setItem(LS_FRAME_PREFIX + frame.id, dataUrl); }
+          catch(e){ q(".f-frame-note").textContent = "PNG grande demais pra salvar neste aparelho; vale só nesta sessão."; }
+          var fimg = new Image();
+          fimg.onload = function(){
+            state.frameImages[frame.id] = fimg;
+            q(".f-frame-remove").classList.remove("hidden");
+            if(!q(".f-frame-note").textContent) q(".f-frame-note").textContent = "PNG próprio ativo neste frame.";
+            syncFromForm();
+          };
+          fimg.src = dataUrl;
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+      });
+      q(".f-frame-remove").addEventListener("click", function(){
+        delete state.frameImages[frame.id];
+        try{ localStorage.removeItem(LS_FRAME_PREFIX + frame.id); }catch(e){}
+        q(".f-frame-remove").classList.add("hidden");
+        q(".f-frame-note").textContent = "";
+        syncFromForm();
+      });
+
+      composeStrip(placeholderShots(), frame, cfg.filterDefault, q(".slot-preview canvas"));
+    });
+  }
+  function buildDefaultFrameOptions(){
+    var host = $("cfg-default-frame");
+    host.innerHTML = "";
+    var options = enabledFrames().map(function(f){ return {id:f.id, name:f.name}; });
+    options.push({id:"normal", name:"Tirinha normal"});
+    if(!options.some(function(o){ return o.id === cfg.defaultFrame; })){
+      cfg.defaultFrame = options[0].id;
+    }
+    options.forEach(function(o){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.setAttribute("data-frame-id", o.id);
+      btn.setAttribute("aria-pressed", o.id === cfg.defaultFrame ? "true" : "false");
+      btn.textContent = o.name;
+      host.appendChild(btn);
     });
   }
   function fillConfigForm(){
     $("cfg-title").value = cfg.title;
     $("cfg-subtitle").value = cfg.subtitle;
-    $("cfg-strip-title").value = cfg.stripTitle;
-    $("cfg-strip-date").value = cfg.stripDate;
-    $("cfg-lights").checked = !!cfg.lights;
-    $("cfg-stars").checked = !!cfg.stars;
-    $("cfg-snow").checked = !!cfg.snow;
     $("cfg-expiry").value = String(cfg.expiry);
-    setPressed("cfg-theme","theme",cfg.theme);
-    setPressed("cfg-filter","filter",cfg.filter);
-    setPressed("cfg-default-mode","mode",cfg.defaultMode);
-    $("cfg-frame-remove").classList.toggle("hidden", !state.customFrame);
-    $("cfg-frame-name").textContent = state.customFrame
-      ? "Frame próprio ativo — ele substitui tema, texto e ícones na opção de Natal."
-      : "";
-    composeStrip(placeholderShots(), "natal", $("cfg-preview"));
+    setPressed($("cfg-filter"), "filter", cfg.filterDefault);
+    buildConfigFrames();
+    buildDefaultFrameOptions();
   }
   function readConfigForm(){
     cfg.title = $("cfg-title").value.trim() || DEFAULTS.title;
     cfg.subtitle = $("cfg-subtitle").value.trim();
-    cfg.stripTitle = $("cfg-strip-title").value.trim();
-    cfg.stripDate = $("cfg-strip-date").value.trim();
-    cfg.lights = $("cfg-lights").checked;
-    cfg.stars = $("cfg-stars").checked;
-    cfg.snow = $("cfg-snow").checked;
     cfg.expiry = parseInt($("cfg-expiry").value, 10) || 86400;
-  }
-  function previewConfig(){
-    readConfigForm();
-    composeStrip(placeholderShots(), "natal", $("cfg-preview"));
+    /* frames já sincronizam ao editar */
   }
   function openConfig(){
     fillConfigForm();
     $("cfg-saved").textContent = "";
     show("screen-config");
   }
-
-  ["cfg-title","cfg-subtitle","cfg-strip-title","cfg-strip-date"].forEach(function(id){
-    $(id).addEventListener("input", previewConfig);
+  $("cfg-filter").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-filter]");
+    if(!btn) return;
+    cfg.filterDefault = btn.getAttribute("data-filter");
+    setPressed($("cfg-filter"), "filter", cfg.filterDefault);
+    buildConfigFrames();
   });
-  ["cfg-lights","cfg-stars","cfg-snow","cfg-expiry"].forEach(function(id){
-    $(id).addEventListener("change", previewConfig);
+  $("cfg-default-frame").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-frame-id]");
+    if(!btn) return;
+    cfg.defaultFrame = btn.getAttribute("data-frame-id");
+    buildDefaultFrameOptions();
   });
-  function cfgPicker(containerId, attr, key){
-    $(containerId).addEventListener("click", function(e){
-      var btn = e.target.closest("[data-"+attr+"]");
-      if(!btn) return;
-      cfg[key] = btn.getAttribute("data-"+attr);
-      setPressed(containerId, attr, cfg[key]);
-      previewConfig();
-    });
-  }
-  cfgPicker("cfg-theme","theme","theme");
-  cfgPicker("cfg-filter","filter","filter");
-  cfgPicker("cfg-default-mode","mode","defaultMode");
-
-  $("cfg-frame-btn").addEventListener("click", function(){ $("cfg-frame-input").click(); });
-  $("cfg-frame-input").addEventListener("change", function(){
-    var file = this.files && this.files[0];
-    this.value = "";
-    if(!file) return;
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){
-      /* downscale pra caber no armazenamento do navegador */
-      var maxW = 880;
-      var scale = Math.min(1, maxW / img.naturalWidth);
-      var c = document.createElement("canvas");
-      c.width = Math.round(img.naturalWidth*scale);
-      c.height = Math.round(img.naturalHeight*scale);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      frameDataUrl = c.toDataURL("image/png");
-      try{ localStorage.setItem(LS_FRAME, frameDataUrl); }catch(e){
-        $("cfg-frame-name").textContent = "O frame é grande demais pra salvar neste aparelho, mas vale pra esta sessão.";
-      }
-      var fimg = new Image();
-      fimg.onload = function(){ state.customFrame = fimg; fillConfigForm(); };
-      fimg.src = frameDataUrl;
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
-  });
-  $("cfg-frame-remove").addEventListener("click", function(){
-    state.customFrame = null;
-    frameDataUrl = null;
-    try{ localStorage.removeItem(LS_FRAME); }catch(e){}
-    fillConfigForm();
-  });
-
   $("cfg-save").addEventListener("click", function(){
     readConfigForm();
     try{ localStorage.setItem(LS_CFG, JSON.stringify(cfg)); }catch(e){}
     if(location.search.indexOf("config=1") !== -1){
       history.replaceState(null, "", location.pathname);
     }
-    state.mode = cfg.defaultMode;
+    state.frameId = cfg.defaultFrame;
+    state.filter = cfg.filterDefault;
     refreshGuest();
     show("screen-guest");
   });
@@ -801,12 +1071,11 @@
     }
   });
   $("cfg-reset").addEventListener("click", function(){
-    cfg = Object.assign({}, DEFAULTS);
-    state.customFrame = null;
-    frameDataUrl = null;
+    cfg = normalizeCfg(null);
+    state.frameImages = {};
     try{
       localStorage.removeItem(LS_CFG);
-      localStorage.removeItem(LS_FRAME);
+      cfg.frames.forEach(function(f){ localStorage.removeItem(LS_FRAME_PREFIX + f.id); });
     }catch(e){}
     fillConfigForm();
   });
