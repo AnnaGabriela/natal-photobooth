@@ -781,7 +781,8 @@
         stripBlob: state.stripBlob,
         singleBlobs: state.singleBlobs,
         stripUrl: null,
-        singleGalleryUrl: null
+        singleGalleryUrl: null,
+        expiry: cfg.expiry
       };
       await idbPut(rec);
       refreshGalleryBtn();
@@ -907,10 +908,11 @@
     state.singleCanvases = [];
     state.stripBlob = rec.stripBlob;
     state.singleBlobs = rec.singleBlobs || [];
-    state.stripUrl = rec.stripUrl || null;
-    state.stripState = rec.stripUrl ? "done" : "idle";
-    state.singleGalleryUrl = rec.singleGalleryUrl || null;
-    state.singlesState = rec.singleGalleryUrl ? "done" : "idle";
+    var linkExpired = Date.now() - rec.ts > (rec.expiry || cfg.expiry) * 1000;
+    state.stripUrl = linkExpired ? null : (rec.stripUrl || null);
+    state.stripState = state.stripUrl ? "done" : "idle";
+    state.singleGalleryUrl = linkExpired ? null : (rec.singleGalleryUrl || null);
+    state.singlesState = state.singleGalleryUrl ? "done" : "idle";
     $("strip-img").src = URL.createObjectURL(rec.stripBlob);
     try{ state.stripFile = new File([rec.stripBlob], "tirinha-natal.jpg", {type:"image/jpeg"}); }
     catch(e){ state.stripFile = null; }
