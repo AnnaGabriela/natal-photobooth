@@ -309,7 +309,7 @@
     stream:null, shooting:false,
     frameImages:{},           /* frameId -> Image (PNG próprio) */
     shots:null, stripCanvas:null, stripFile:null, stripUrl:null,
-    singleCanvases:[], singleFiles:[], singleUrls:null, singlesState:"idle",
+    singleCanvases:[], singleFiles:[], singleUrls:null, singleGalleryUrl:null, singlesState:"idle",
     resultTab:"strip"
   };
 
@@ -655,6 +655,7 @@
     state.shots = shots;
     state.stripUrl = null;
     state.singleUrls = null;
+    state.singleGalleryUrl = null;
     state.singlesState = "idle";
     state.resultTab = "strip";
 
@@ -709,7 +710,7 @@
     $("download-btn").classList.toggle("hidden", tab !== "strip");
     $("qr-desc").textContent = tab === "strip"
       ? "Escaneie o QR pra ver e baixar sua tirinha."
-      : "Escaneie cada QR pra ver e baixar a foto no seu celular.";
+      : "Um QR só: escaneie pra abrir a galeria com as 4 fotos.";
     updateShareVisibility();
     renderQrArea();
     if(tab === "singles" && state.singlesState === "idle"){
@@ -745,21 +746,16 @@
         retry.classList.add("hidden");
       }
     } else {
-      if(state.singleUrls){
-        var html = '<div class="qr-grid">';
-        state.singleUrls.forEach(function(url, i){
-          html += '<div class="qr-cell">' + qrSvg(url) + "<div>foto " + (i+1) + "</div></div>";
-        });
-        html += "</div>";
-        slot.innerHTML = html;
-        expiry.textContent = "Os links apagam sozinhos em " + expiryLabel(cfg.expiry) + ". Baixe antes disso!";
+      if(state.singleGalleryUrl){
+        slot.innerHTML = qrSvg(state.singleGalleryUrl);
+        expiry.textContent = "Abre a galeria com as 4 fotos (dá pra baixar uma por uma ou todas juntas). Os links apagam sozinhos em " + expiryLabel(cfg.expiry) + ".";
         retry.classList.add("hidden");
       } else if(state.singlesState === "error"){
-        slot.innerHTML = '<div class="qr-wait">não consegui gerar os QRs agora.<br>Use AirDrop ou baixe foto por foto aqui do lado.</div>';
+        slot.innerHTML = '<div class="qr-wait">não consegui gerar o QR agora.<br>Use AirDrop ou baixe foto por foto aqui do lado.</div>';
         expiry.textContent = "";
         retry.classList.remove("hidden");
       } else {
-        slot.innerHTML = '<div class="qr-wait">gerando QRs…</div>';
+        slot.innerHTML = '<div class="qr-wait">gerando QR…</div>';
         expiry.textContent = "";
         retry.classList.add("hidden");
       }
@@ -795,16 +791,96 @@
     }
     renderQrArea();
   }
+  /* ZIP simples (sem compressão — JPEG já é comprimido) pras 4 fotos num link só */
+  var CRC_TABLE = null;
+  function crc32(bytes){
+    if(!CRC_TABLE){
+      CRC_TABLE = [];
+      for(var n=0;n<256;n++){
+        var c = n;
+        for(var k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for(var i=0;i<bytes.length;i++){
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  async function makeZip(files){ /* files: [{name, blob}] */
+    var enc = new TextEncoder();
+    var chunks = [], central = [], offset = 0;
+    var dosTime = 0, dosDate = ((2026-1980) << 9) | (12 << 5) | 24;
+    for(var i=0;i<files.length;i++){
+      var data = new Uint8Array(await files[i].blob.arrayBuffer());
+      var nameBytes = enc.encode(files[i].name);
+      var crc = crc32(data);
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true);
+      local.setUint16(8, 0, true);
+      local.setUint16(10, dosTime, true);
+      local.setUint16(12, dosDate, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, data.length, true);
+      local.setUint32(22, data.length, true);
+      local.setUint16(26, nameBytes.length, true);
+      local.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, 0, true);
+      cen.setUint16(12, dosTime, true);
+      cen.setUint16(14, dosDate, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, data.length, true);
+      cen.setUint32(24, data.length, true);
+      cen.setUint16(28, nameBytes.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nameBytes);
+      offset += 30 + nameBytes.length + data.length;
+    }
+    var centralSize = central.reduce(function(s,c){ return s + c.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]),
+                    {type:"application/zip"});
+  }
+
   async function uploadSinglesForQr(){
     state.singlesState = "loading";
     renderQrArea();
     try{
-      var urls = [];
+      var blobs = [];
       for(var i=0;i<4;i++){
-        var blob = await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.92);
-        urls.push(await uploadBlob(blob, "foto-" + (i+1) + ".jpg"));
+        blobs.push(await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.92));
       }
-      state.singleUrls = urls;
+      var zipBlob = await makeZip(blobs.map(function(b, idx){
+        return {name:"foto-" + (idx+1) + ".jpg", blob:b};
+      }));
+      var uploads = blobs.map(function(b, idx){
+        return uploadBlob(b, "foto-" + (idx+1) + ".jpg");
+      });
+      uploads.push(uploadBlob(zipBlob, "fotos-natal.zip"));
+      var urls = await Promise.all(uploads);
+      state.singleUrls = urls.slice(0,4);
+      var zipUrl = urls[4];
+      var pathOf = function(u){ return u.replace("https://tmpfiles.org/", ""); };
+      state.singleGalleryUrl = location.origin +
+        location.pathname.replace(/[^/]*$/, "") + "fotos.html" +
+        "?f=" + state.singleUrls.map(pathOf).join(",") +
+        "&z=" + pathOf(zipUrl) +
+        "&e=" + encodeURIComponent(expiryLabel(cfg.expiry));
       state.singlesState = "done";
     }catch(e){
       state.singlesState = "error";
@@ -858,13 +934,13 @@
       body = "Sua tirinha da Cabine de Natal está aqui:\n\n" + state.stripUrl +
         "\n\nVeja e baixe logo: o link apaga sozinho em " + expiryLabel(cfg.expiry) + ".";
     } else {
-      if(!state.singleUrls){
-        msg.textContent = "Espera os QRs terminarem de gerar — ou usa Compartilhar e escolhe Mail, que anexa as 4 fotos direto.";
+      if(!state.singleGalleryUrl){
+        msg.textContent = "Espera o QR terminar de gerar — ou usa Compartilhar e escolhe Mail, que anexa as 4 fotos direto.";
         return;
       }
       subject = "Suas fotos de Natal";
-      body = "Suas fotos da Cabine de Natal estão aqui:\n\n" +
-        state.singleUrls.map(function(u,i){ return "Foto " + (i+1) + ": " + u; }).join("\n") +
+      body = "Suas fotos da Cabine de Natal estão aqui, as 4 no mesmo link:\n\n" +
+        state.singleGalleryUrl +
         "\n\nVeja e baixe logo: os links apagam sozinhos em " + expiryLabel(cfg.expiry) + ".";
     }
     body += "\n\nFeliz Natal!\n" + (cfg.subtitle || "Anna & Guto");
