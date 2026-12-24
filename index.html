@@ -20,16 +20,13 @@
     min-height:100dvh; padding:20px 14px 40px;
     transition:background .3s;
   }
-  /* ring light: tela toda branca ao redor do vídeo */
-  body.booth-light{background:#ffffff}
-  body.booth-light .card{background:transparent;box-shadow:none}
-  body.booth-light .lights{display:none}
-  body.booth-light .cam-status{color:#555}
-  #screen-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;
+  /* ring light: só a moldura branca brilhando ao redor do vídeo */
+  #screen-flash{position:fixed;inset:0;background:transparent;opacity:0;pointer-events:none;z-index:60;
+    box-shadow:inset 0 0 0 64px #ffffff, inset 0 0 170px 90px rgba(255,255,255,.95);
     transition:opacity .4s ease-out}
   #screen-flash.on{opacity:1;transition:none}
-  .wrap{max-width:820px;margin:0 auto}
-  .card{background:var(--cream-2);border-radius:18px;padding:26px 22px 30px;
+  .wrap{max-width:1140px;margin:0 auto}
+  .card{background:var(--cream-2);border-radius:18px;padding:34px 34px 40px;
     box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(43,33,24,.08)}
   .lights{display:flex;justify-content:space-between;padding:2px 6px 14px}
   .lights span{width:11px;height:11px;border-radius:50%;box-shadow:0 0 10px 2px currentColor}
@@ -38,24 +35,24 @@
   .lights span:nth-child(4n+3){background:#4caf7d;color:#4caf7d}
   .lights span:nth-child(4n+4){background:#f3e5c3;color:#f3e5c3}
   h1{font-family:'Fraunces',Georgia,serif;font-weight:700;text-align:center;
-    font-size:clamp(36px,9vw,54px);line-height:1.05;margin:4px 0 6px;color:var(--green);
+    font-size:clamp(44px,9vw,72px);line-height:1.05;margin:4px 0 6px;color:var(--green);
     user-select:none;-webkit-user-select:none}
   h1 em{color:var(--red);font-style:italic}
   .sub{text-align:center;font-family:'Special Elite',monospace;letter-spacing:.14em;
     font-size:13px;text-transform:uppercase;color:#7a6a52;margin:0 0 22px}
   h2{font-family:'Fraunces',Georgia,serif;font-size:19px;margin:22px 0 10px;color:var(--green)}
   .hidden{display:none !important}
-  .toggle{display:flex;background:var(--cream);border:2px solid #e0d2b2;border-radius:999px;padding:5px;max-width:520px;margin:18px auto 0}
+  .toggle{display:flex;background:var(--cream);border:2px solid #e0d2b2;border-radius:999px;padding:6px;max-width:640px;margin:18px auto 0}
   .toggle button{flex:1;border:none;background:transparent;border-radius:999px;padding:13px 10px;cursor:pointer;
-    font-family:'Fraunces',Georgia,serif;font-size:17px;font-weight:700;color:#8a7a5e;transition:all .15s}
+    font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;color:#8a7a5e;transition:all .15s}
   .toggle button[aria-pressed="true"]{background:var(--green);color:var(--cream);box-shadow:0 4px 14px rgba(20,52,42,.35)}
-  .frame-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;max-width:700px;margin:0 auto}
+  .frame-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:18px;max-width:920px;margin:0 auto}
   .frame-card{background:#fff;border:3px solid #e0d2b2;border-radius:14px;padding:10px 8px 12px;cursor:pointer;
-    font-family:'Fraunces',Georgia,serif;font-size:15.5px;font-weight:700;color:#8a7a5e;text-align:center;transition:all .15s}
-  .frame-card canvas{height:230px;width:auto;max-width:100%;border-radius:4px;box-shadow:0 6px 16px rgba(43,33,24,.25);display:block;margin:0 auto 9px}
+    font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:700;color:#8a7a5e;text-align:center;transition:all .15s}
+  .frame-card canvas{height:330px;width:auto;max-width:100%;border-radius:4px;box-shadow:0 6px 16px rgba(43,33,24,.25);display:block;margin:0 auto 9px}
   .frame-card[aria-pressed="true"]{border-color:var(--red);color:var(--red-2);box-shadow:0 0 0 3px rgba(179,55,47,.25);transform:translateY(-2px)}
-  .btn{display:block;width:100%;border:none;border-radius:14px;padding:17px 18px;margin-top:16px;
-    font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;cursor:pointer;
+  .btn{display:block;width:100%;border:none;border-radius:16px;padding:20px 20px;margin-top:18px;
+    font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;cursor:pointer;
     transition:transform .1s;text-align:center;text-decoration:none}
   .btn:active{transform:scale(.985)}
   .btn-main{background:linear-gradient(180deg,#c8453c,var(--red-2));color:#fff8ec;box-shadow:0 8px 22px rgba(143,42,36,.4)}
@@ -66,28 +63,44 @@
   .note{font-size:13px;color:#8a7a5e;margin:12px 4px 0;line-height:1.5}
   .error{background:#fbe9e7;border:1px solid #e5b3ae;color:#7c241d;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:14px;line-height:1.5}
   /* câmera + ring light */
-  .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;max-width:660px;margin:6px auto 0}
-  body.booth-light .stage{border:14px solid #ffffff;border-radius:30px;
-    box-shadow:0 0 0 4px #ffffff, 0 0 110px 70px rgba(255,255,255,.98)}
+  .stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;
+    width:min(1000px,94vw,calc((100dvh - 250px)*4/3));margin:6px auto 0}
+  body.booth-light .stage{border:20px solid #ffffff;border-radius:34px;
+    box-shadow:0 0 0 5px rgba(255,255,255,.9), 0 0 75px 30px rgba(255,255,255,.9),
+               0 18px 50px rgba(0,0,0,.45)}
   video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;filter:brightness(1.06) saturate(1.05)}
   .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-family:'Fraunces',Georgia,serif;font-size:140px;font-weight:700;color:#fff8ec;
+    font-family:'Fraunces',Georgia,serif;font-size:190px;font-weight:700;color:#fff8ec;
     text-shadow:0 4px 30px rgba(0,0,0,.7);pointer-events:none}
   .progress{display:flex;gap:8px;justify-content:center;margin:20px 0 4px}
   .progress span{width:13px;height:13px;border-radius:50%;border:2px solid var(--gold)}
   .progress span.done{background:var(--red);border-color:var(--red)}
   .cam-status{text-align:center;font-family:'Special Elite',monospace;letter-spacing:.1em;font-size:15px;color:#7a6a52;margin:8px 0 0;text-transform:uppercase}
   /* resultado */
-  .result-title{font-family:'Fraunces',Georgia,serif;text-align:center;font-size:32px;color:var(--green);margin:2px 0 6px}
+  .result-title{font-family:'Fraunces',Georgia,serif;text-align:center;font-size:40px;color:var(--green);margin:2px 0 6px}
   .result-flex{display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin-top:20px}
-  .strip-img{display:block;height:min(560px,68vh);width:auto;border-radius:6px;box-shadow:0 14px 36px rgba(43,33,24,.35);transform:rotate(-1.2deg)}
-  .singles-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(430px,92vw)}
+  .strip-wrap{position:relative;overflow:hidden;width:fit-content;padding:4px 14px 18px}
+  .printer-slot{height:18px;border-radius:9px;background:linear-gradient(180deg,#4a3a28,#241a10);
+    box-shadow:inset 0 3px 6px rgba(0,0,0,.8), 0 4px 12px rgba(43,33,24,.35);
+    margin:0 -6px -4px;position:relative;z-index:2}
+  .strip-img{display:block;height:min(710px,74vh);width:auto;border-radius:6px;
+    box-shadow:0 14px 36px rgba(43,33,24,.35);transform:rotate(-1.2deg);margin:0 auto}
+  .strip-wrap.printing .strip-img{animation:strip-print 2.4s cubic-bezier(.3,.55,.35,1) both}
+  @keyframes strip-print{
+    0%{transform:translateY(-104%) rotate(0deg)}
+    52%{transform:translateY(-14%) rotate(-.4deg)}
+    66%{transform:translateY(0) rotate(-.6deg)}
+    76%{transform:translateY(16px) rotate(-1.8deg)}
+    87%{transform:translateY(-5px) rotate(-.9deg)}
+    100%{transform:translateY(0) rotate(-1.2deg)}
+  }
+  .singles-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(580px,94vw)}
   .single-cell{text-align:center}
   .single-cell img{width:100%;border-radius:8px;box-shadow:0 8px 20px rgba(43,33,24,.3);display:block}
   .single-cell a{display:inline-block;margin-top:7px;font-size:13.5px;color:var(--red);font-weight:bold;text-decoration:none}
-  .qr-box{background:var(--cream);border:2px solid #e0d2b2;border-radius:16px;padding:20px;text-align:center;width:min(340px,92vw)}
+  .qr-box{background:var(--cream);border:2px solid #e0d2b2;border-radius:16px;padding:24px;text-align:center;width:min(380px,94vw)}
   .qr-box p{color:#7a6a52;font-size:14.5px;margin:0 0 14px;line-height:1.5}
-  .qr-slot{width:238px;min-height:238px;margin:0 auto;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .qr-slot{width:272px;min-height:272px;margin:0 auto;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .qr-slot svg{width:100%;height:100%}
   .qr-wait{color:#8a7a5e;font-family:'Special Elite',monospace;font-size:14px;letter-spacing:.08em;padding:20px;line-height:1.7}
   .qr-expiry{font-size:12.5px;color:#8a7a5e;margin-top:12px;line-height:1.5}
@@ -160,21 +173,20 @@
         <button data-tab="singles" aria-pressed="false">Fotos separadas</button>
       </div>
       <div class="result-flex">
-        <img class="strip-img" id="strip-img" alt="Tirinha de fotos">
+        <div class="strip-wrap" id="strip-wrap"><div class="printer-slot"></div><img class="strip-img" id="strip-img" alt="Tirinha de fotos"></div>
         <div class="singles-grid hidden" id="singles-grid"></div>
         <div class="qr-box">
           <p id="qr-desc">Escaneie pra ver e baixar sua tirinha.</p>
           <div class="qr-slot" id="qr-slot"><div class="qr-wait">gerando QR…</div></div>
           <div class="qr-expiry" id="qr-expiry"></div>
           <button class="btn btn-soft hidden" id="qr-retry">Tentar de novo</button>
-          <button class="btn btn-soft" id="share-btn">Compartilhar · AirDrop</button>
-          <input type="email" class="email-input" id="email-input" placeholder="e-mail do convidado" autocomplete="off">
-          <button class="btn btn-soft" id="email-btn" style="margin-top:10px">Enviar por e-mail</button>
-          <div class="qr-expiry" id="email-msg"></div>
+          <button class="btn btn-soft" id="share-btn">Compartilhar</button>
+          <input type="email" class="email-input hidden" id="email-input" placeholder="e-mail do convidado" autocomplete="off">
+          <button class="btn btn-soft hidden" id="email-btn" style="margin-top:10px">Enviar por e-mail</button>
+          <div class="qr-expiry hidden" id="email-msg"></div>
         </div>
       </div>
       <button class="btn btn-main" id="next-btn">Próxima foto</button>
-      <a class="btn btn-soft" id="download-btn" download="tirinha-natal.png">Baixar a tirinha aqui</a>
     </section>
 
     <!-- CONFIGURAÇÃO (Anna) -->
@@ -191,7 +203,7 @@
 
       <h2>Iluminação</h2>
       <div class="checks">
-        <label><input type="checkbox" id="cfg-ring"> Ring light (tela branca ao redor do vídeo)</label>
+        <label><input type="checkbox" id="cfg-ring"> Ring light (moldura branca ao redor do vídeo)</label>
         <label><input type="checkbox" id="cfg-flash"> Flash na hora da foto</label>
       </div>
       <p class="note">Pra iluminar de verdade, deixa o brilho do iPad no máximo.</p>
@@ -349,6 +361,83 @@
     window.scrollTo({top:0, behavior:"smooth"});
   }
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  var audioCtx = null;
+  function ensureAudio(){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+    }catch(e){}
+    return audioCtx;
+  }
+  function noiseBurst(ctx, at, dur, freq, gain){
+    var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i=0;i<len;i++) data[i] = (Math.random()*2 - 1) * (1 - i/len);
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var filter = ctx.createBiquadFilter();
+    filter.type = "bandpass"; filter.frequency.value = freq; filter.Q.value = 0.9;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(gain, at);
+    g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+    src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+    src.start(at);
+  }
+  function playShutter(){
+    var ctx = ensureAudio(); if(!ctx) return;
+    var t = ctx.currentTime;
+    noiseBurst(ctx, t, 0.05, 3200, 0.5);
+    noiseBurst(ctx, t + 0.07, 0.07, 1900, 0.65);
+  }
+  function playPrintSound(){
+    var ctx = ensureAudio(); if(!ctx) return;
+    var t = ctx.currentTime;
+    /* papel deslizando: ruído filtrado por ~1,6s */
+    var dur = 1.65;
+    var len = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i=0;i<len;i++) data[i] = Math.random()*2 - 1;
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(500, t);
+    filter.frequency.linearRampToValueAtTime(1100, t + 0.7);
+    filter.frequency.linearRampToValueAtTime(420, t + dur);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07, t + 0.15);
+    g.gain.setValueAtTime(0.07, t + dur - 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+    src.start(t);
+    /* motorzinho da impressora */
+    var osc = ctx.createOscillator();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(88, t);
+    osc.frequency.linearRampToValueAtTime(104, t + 0.8);
+    osc.frequency.linearRampToValueAtTime(82, t + dur);
+    var og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.016, t + 0.2);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    var of = ctx.createBiquadFilter();
+    of.type = "lowpass"; of.frequency.value = 320;
+    osc.connect(of); of.connect(og); og.connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+    /* baquezinho quando a tirinha cai */
+    var thud = ctx.createOscillator();
+    thud.type = "sine";
+    thud.frequency.setValueAtTime(150, t + 1.82);
+    thud.frequency.exponentialRampToValueAtTime(62, t + 2.02);
+    var tg = ctx.createGain();
+    tg.gain.setValueAtTime(0.0001, t + 1.82);
+    tg.gain.exponentialRampToValueAtTime(0.14, t + 1.86);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
+    thud.connect(tg); tg.connect(ctx.destination);
+    thud.start(t + 1.82); thud.stop(t + 2.15);
+  }
   function expiryLabel(sec){
     if(sec <= 3600) return "1 hora";
     if(sec <= 21600) return "6 horas";
@@ -581,6 +670,7 @@
 
   /* ---------- câmera ---------- */
   $("start-btn").addEventListener("click", async function(){
+    ensureAudio();
     $("home-error").classList.add("hidden");
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
       homeError("Câmera não liberada neste navegador. Confira a permissão e tente de novo.");
@@ -637,13 +727,15 @@
       for(var n=3;n>=1;n--){ count.textContent = n; await sleep(750); }
       count.classList.add("hidden");
       if(cfg.flash){
-        /* tela branca acesa ANTES de capturar = flash iluminando o rosto */
+        /* luz branca ao redor acesa ANTES de capturar */
         flashEl.classList.add("on");
-        await sleep(260);
+        await sleep(220);
+        playShutter();
         shots.push(captureFromVideo());
         await sleep(110);
         flashEl.classList.remove("on");
       } else {
+        playShutter();
         shots.push(captureFromVideo());
       }
       $("progress").querySelectorAll("span")[i].classList.add("done");
@@ -675,7 +767,6 @@
     var stripBlob = await canvasBlob(strip, "image/png");
     var stripObjUrl = URL.createObjectURL(stripBlob);
     $("strip-img").src = stripObjUrl;
-    $("download-btn").href = stripObjUrl;
     try{ state.stripFile = new File([stripBlob], "tirinha-natal.png", {type:"image/png"}); }
     catch(e){ state.stripFile = null; }
 
@@ -706,6 +797,11 @@
     $("email-msg").textContent = "";
     setResultTab("strip");
     show("screen-result");
+    var wrap = $("strip-wrap");
+    wrap.classList.remove("printing");
+    void wrap.offsetWidth;
+    wrap.classList.add("printing");
+    playPrintSound();
     uploadStripForQr();
   }
 
@@ -714,9 +810,8 @@
     document.querySelectorAll("#result-toggle button").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-tab") === tab ? "true" : "false");
     });
-    $("strip-img").classList.toggle("hidden", tab !== "strip");
+    $("strip-wrap").classList.toggle("hidden", tab !== "strip");
     $("singles-grid").classList.toggle("hidden", tab !== "singles");
-    $("download-btn").classList.toggle("hidden", tab !== "strip");
     $("qr-desc").textContent = tab === "strip"
       ? "Escaneie pra ver e baixar sua tirinha."
       : "Um QR só: abre a galeria com as 4 fotos.";
@@ -746,7 +841,7 @@
         expiry.textContent = "O link apaga em " + expiryLabel(cfg.expiry) + ".";
         retry.classList.add("hidden");
       } else if(state.stripState === "error"){
-        slot.innerHTML = '<div class="qr-wait">QR não gerou.<br>Use AirDrop, e-mail ou baixar aqui.</div>';
+        slot.innerHTML = '<div class="qr-wait">QR não gerou.<br>Use Compartilhar.</div>';
         expiry.textContent = "";
         retry.classList.remove("hidden");
       } else {
@@ -760,7 +855,7 @@
         expiry.textContent = "Galeria com as 4 fotos. Os links apagam em " + expiryLabel(cfg.expiry) + ".";
         retry.classList.add("hidden");
       } else if(state.singlesState === "error"){
-        slot.innerHTML = '<div class="qr-wait">QR não gerou.<br>Use AirDrop ou baixe foto por foto.</div>';
+        slot.innerHTML = '<div class="qr-wait">QR não gerou.<br>Use Compartilhar ou baixe foto por foto.</div>';
         expiry.textContent = "";
         retry.classList.remove("hidden");
       } else {
@@ -909,9 +1004,7 @@
     var files = currentShareFiles();
     var can = !!(navigator.canShare && files.length && navigator.canShare({files:files}));
     $("share-btn").classList.toggle("hidden", !can);
-    $("share-btn").textContent = state.resultTab === "strip"
-      ? "Compartilhar tirinha · AirDrop"
-      : "Compartilhar as 4 fotos · AirDrop";
+    $("share-btn").textContent = "Compartilhar";
   }
   $("share-btn").addEventListener("click", async function(){
     var files = currentShareFiles();

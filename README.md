@@ -5,10 +5,11 @@ pensado pra rodar num aparelho fixo na festa (iPad).
 
 **Convidado** escolhe entre os frames de Natal criados pela Anna (até 6)
 ou a tirinha normal, escolhe preto & branco ou colorida, tira 4 fotos com
-countdown — com ring light (tela branca ao redor do vídeo) e flash de tela
-na hora da captura — e recebe por QR code, AirDrop (compartilhar) ou
-e-mail: a tirinha ou as 4 fotos separadas (um link só, galeria com baixar
-uma por uma ou todas num .zip).
+countdown — com ring light (moldura branca ao redor do vídeo), flash de
+luz ao redor na captura e som de obturador — e recebe por QR code ou
+Compartilhar: a tirinha (com animação e som de impressão saindo da
+máquina) ou as 4 fotos separadas (um link só, galeria com baixar uma por
+uma ou todas num .zip). A opção de e-mail está escondida no código.
 
 **Configuração (só a Anna):** `?config=1` no final do link, ou segurar o
 título da cabine por 2 segundos. Dá pra adicionar/remover/duplicar frames
