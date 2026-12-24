@@ -11,6 +11,12 @@ Compartilhar: a tirinha (com animação e som de impressão saindo da
 máquina) ou as 4 fotos separadas (um link só, galeria com baixar uma por
 uma ou todas num .zip). A opção de e-mail está escondida no código.
 
+**Galeria de recuperação:** cada sessão (tirinha + 4 fotos + URLs dos QRs)
+fica salva no aparelho (IndexedDB) por 7 dias, com botão "Galeria" na
+cabine e no resultado. Abrir uma sessão mostra a mesma tela de resultado,
+com o mesmo QR já gerado e o Compartilhar pra salvar/AirDrop de novo.
+Dá pra apagar uma ou todas; sessões com mais de 7 dias somem sozinhas.
+
 **Configuração (só a Anna):** `?config=1` no final do link, ou segurar o
 título da cabine por 2 segundos. Dá pra adicionar/remover/duplicar frames
 e mudar tudo em cada um: nome, cores (fundo/texto/destaque/texto

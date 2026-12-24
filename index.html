@@ -131,6 +131,12 @@
   .slot-actions{display:flex;gap:18px;justify-content:center;margin-top:14px}
   .slot-actions button{background:none;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;color:#8a7a5e;text-decoration:underline;padding:4px}
   .slot-actions button.danger{color:var(--red)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-top:22px}
+  .gallery-card{background:#fff;border:2px solid #e0d2b2;border-radius:16px;padding:14px;text-align:center}
+  .gallery-card img{height:340px;width:auto;max-width:100%;border-radius:6px;box-shadow:0 10px 24px rgba(43,33,24,.3)}
+  .gallery-meta{font-family:'Special Elite',monospace;font-size:13px;color:#7a6a52;letter-spacing:.05em;margin:12px 0 4px;line-height:1.6}
+  .gallery-card .btn{font-size:17px;padding:12px;margin-top:10px}
+  .gallery-empty{text-align:center;color:#8a7a5e;font-size:17px;margin:44px 0}
   .saved-msg{text-align:center;color:var(--green-2);font-weight:bold;margin-top:14px;min-height:20px;line-height:1.5;word-break:break-all}
 </style>
 </head>
@@ -150,6 +156,7 @@
         <button data-filter="color" aria-pressed="false">Colorida</button>
       </div>
       <button class="btn btn-main" id="start-btn" style="margin-top:24px">Começar · 4 fotos</button>
+      <button class="btn btn-soft" id="gallery-btn">Galeria</button>
       <div class="error hidden" id="home-error"></div>
     </section>
 
@@ -187,6 +194,17 @@
         </div>
       </div>
       <button class="btn btn-main" id="next-btn">Próxima foto</button>
+      <button class="btn btn-soft" id="result-gallery-btn">Galeria</button>
+    </section>
+
+    <!-- GALERIA (recuperação neste aparelho) -->
+    <section id="screen-gallery" class="hidden">
+      <p class="result-title">Galeria</p>
+      <p class="sub">tirinhas dos últimos 7 dias · salvas neste aparelho</p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p class="gallery-empty hidden" id="gallery-empty">Nenhuma tirinha salva ainda.</p>
+      <button class="btn btn-main" id="gallery-back-btn">Voltar pra cabine</button>
+      <button class="small-link" id="gallery-clear-btn">apagar toda a galeria</button>
     </section>
 
     <!-- CONFIGURAÇÃO (Anna) -->
@@ -339,7 +357,7 @@
     frameImages:{},
     shots:null, stripCanvas:null, stripFile:null, stripUrl:null, stripState:"idle",
     singleCanvases:[], singleFiles:[], singleUrls:null, singleGalleryUrl:null, singlesState:"idle",
-    resultTab:"strip"
+    resultTab:"strip", sessionId:null, stripBlob:null, singleBlobs:[]
   };
 
   cfg.frames.forEach(function(f){
@@ -354,7 +372,7 @@
 
   function $(id){ return document.getElementById(id); }
   function show(id){
-    ["screen-guest","screen-camera","screen-result","screen-config"].forEach(function(s){
+    ["screen-guest","screen-camera","screen-result","screen-gallery","screen-config"].forEach(function(s){
       $(s).classList.toggle("hidden", s !== id);
     });
     document.body.classList.toggle("booth-light", id === "screen-camera" && cfg.ringLight);
@@ -704,6 +722,207 @@
     el.classList.remove("hidden");
   }
 
+  /* ---------- galeria local (IndexedDB, 7 dias) ---------- */
+  var GALLERY_DAYS = 7;
+  function idbOpen(){
+    return new Promise(function(resolve, reject){
+      var req = indexedDB.open("cabine-natal", 1);
+      req.onupgradeneeded = function(){
+        req.result.createObjectStore("sessions", {keyPath:"id"});
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  }
+  function idbTx(mode, fn){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction("sessions", mode);
+        var store = tx.objectStore("sessions");
+        var req = fn(store);
+        tx.oncomplete = function(){ db.close(); resolve(req && req.result); };
+        tx.onerror = function(){ db.close(); reject(tx.error); };
+      });
+    });
+  }
+  function idbPut(rec){ return idbTx("readwrite", function(s){ return s.put(rec); }); }
+  function idbGet(id){ return idbTx("readonly", function(s){ return s.get(id); }); }
+  function idbAll(){ return idbTx("readonly", function(s){ return s.getAll(); }); }
+  function idbDelete(id){ return idbTx("readwrite", function(s){ return s.delete(id); }); }
+  function idbClear(){ return idbTx("readwrite", function(s){ return s.clear(); }); }
+
+  async function cleanupGallery(){
+    try{
+      var cutoff = Date.now() - GALLERY_DAYS*24*60*60*1000;
+      var all = await idbAll();
+      for(var i=0;i<all.length;i++){
+        if(all[i].ts < cutoff) await idbDelete(all[i].id);
+      }
+    }catch(e){}
+  }
+  async function refreshGalleryBtn(){
+    try{
+      var all = await idbAll();
+      var label = all.length ? "Galeria (" + all.length + ")" : "Galeria";
+      $("gallery-btn").textContent = label;
+      $("result-gallery-btn").textContent = label;
+    }catch(e){}
+  }
+  async function saveSession(frame){
+    try{
+      if(navigator.storage && navigator.storage.persist){
+        navigator.storage.persist().catch(function(){});
+      }
+      var rec = {
+        id: state.sessionId,
+        ts: Date.now(),
+        frameName: frame ? frame.name : "Tirinha normal",
+        filter: state.filter,
+        stripBlob: state.stripBlob,
+        singleBlobs: state.singleBlobs,
+        stripUrl: null,
+        singleGalleryUrl: null
+      };
+      await idbPut(rec);
+      refreshGalleryBtn();
+    }catch(e){}
+  }
+  async function persistSessionUrls(){
+    if(!state.sessionId) return;
+    if(state.sessionSaved) { try{ await state.sessionSaved; }catch(e){} }
+    try{
+      var rec = await idbGet(state.sessionId);
+      if(!rec) return;
+      rec.stripUrl = state.stripUrl;
+      rec.singleGalleryUrl = state.singleGalleryUrl;
+      await idbPut(rec);
+    }catch(e){}
+  }
+
+  var galleryUrls = [];
+  async function renderGallery(){
+    await cleanupGallery();
+    var grid = $("gallery-grid");
+    galleryUrls.forEach(function(u){ URL.revokeObjectURL(u); });
+    galleryUrls = [];
+    grid.innerHTML = "";
+    var all = [];
+    try{ all = await idbAll(); }catch(e){}
+    all.sort(function(a,b){ return b.ts - a.ts; });
+    $("gallery-empty").classList.toggle("hidden", all.length > 0);
+    $("gallery-clear-btn").classList.toggle("hidden", all.length === 0);
+    all.forEach(function(rec){
+      var card = document.createElement("div");
+      card.className = "gallery-card";
+      var img = document.createElement("img");
+      var url = URL.createObjectURL(rec.stripBlob);
+      galleryUrls.push(url);
+      img.src = url;
+      img.alt = "Tirinha";
+      var meta = document.createElement("div");
+      meta.className = "gallery-meta";
+      var when = new Date(rec.ts).toLocaleString("pt-BR",
+        {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+      meta.textContent = when + " · " + rec.frameName +
+        (rec.filter === "bw" ? " · P&B" : " · colorida");
+      var openBtn = document.createElement("button");
+      openBtn.className = "btn btn-main";
+      openBtn.textContent = "Abrir · mesmo QR";
+      openBtn.addEventListener("click", function(){ openSession(rec); });
+      var shareBtn = document.createElement("button");
+      shareBtn.className = "btn btn-soft";
+      shareBtn.textContent = "Compartilhar";
+      shareBtn.addEventListener("click", async function(){
+        var file = null;
+        try{ file = new File([rec.stripBlob], "tirinha-natal.jpg", {type:"image/jpeg"}); }catch(e){}
+        if(file && navigator.canShare && navigator.canShare({files:[file]})){
+          try{ await navigator.share({files:[file], title:"Tirinha de Natal"}); }catch(e){}
+        } else {
+          openSession(rec);
+        }
+      });
+      var delBtn = document.createElement("button");
+      delBtn.className = "small-link";
+      delBtn.textContent = "apagar esta";
+      delBtn.addEventListener("click", async function(){
+        if(!confirm("Apagar esta tirinha da galeria?")) return;
+        try{ await idbDelete(rec.id); }catch(e){}
+        renderGallery();
+        refreshGalleryBtn();
+      });
+      card.appendChild(img);
+      card.appendChild(meta);
+      card.appendChild(openBtn);
+      card.appendChild(shareBtn);
+      card.appendChild(delBtn);
+      grid.appendChild(card);
+    });
+    refreshGalleryBtn();
+  }
+  function openGallery(){
+    renderGallery();
+    show("screen-gallery");
+  }
+  $("gallery-btn").addEventListener("click", openGallery);
+  $("result-gallery-btn").addEventListener("click", openGallery);
+  $("gallery-back-btn").addEventListener("click", function(){
+    state.frameId = cfg.defaultFrame;
+    state.filter = cfg.filterDefault;
+    refreshGuest();
+    show("screen-guest");
+  });
+  $("gallery-clear-btn").addEventListener("click", async function(){
+    if(!confirm("Apagar TODAS as tirinhas salvas neste aparelho?")) return;
+    try{ await idbClear(); }catch(e){}
+    renderGallery();
+    refreshGalleryBtn();
+  });
+
+  function buildSinglesGrid(blobs){
+    state.singleFiles = [];
+    var grid = $("singles-grid");
+    grid.innerHTML = "";
+    blobs.forEach(function(blob, i){
+      var objUrl = URL.createObjectURL(blob);
+      try{ state.singleFiles.push(new File([blob], "foto-" + (i+1) + ".jpg", {type:"image/jpeg"})); }
+      catch(e){}
+      var cell = document.createElement("div");
+      cell.className = "single-cell";
+      var img = document.createElement("img");
+      img.src = objUrl;
+      img.alt = "Foto " + (i+1);
+      var a = document.createElement("a");
+      a.href = objUrl;
+      a.download = "foto-" + (i+1) + ".jpg";
+      a.textContent = "Baixar foto " + (i+1);
+      cell.appendChild(img);
+      cell.appendChild(a);
+      grid.appendChild(cell);
+    });
+  }
+  function openSession(rec){
+    state.sessionId = rec.id;
+    state.filter = rec.filter;
+    state.stripCanvas = null;
+    state.singleCanvases = [];
+    state.stripBlob = rec.stripBlob;
+    state.singleBlobs = rec.singleBlobs || [];
+    state.stripUrl = rec.stripUrl || null;
+    state.stripState = rec.stripUrl ? "done" : "idle";
+    state.singleGalleryUrl = rec.singleGalleryUrl || null;
+    state.singlesState = rec.singleGalleryUrl ? "done" : "idle";
+    $("strip-img").src = URL.createObjectURL(rec.stripBlob);
+    try{ state.stripFile = new File([rec.stripBlob], "tirinha-natal.jpg", {type:"image/jpeg"}); }
+    catch(e){ state.stripFile = null; }
+    buildSinglesGrid(state.singleBlobs);
+    $("email-input").value = "";
+    $("email-msg").textContent = "";
+    $("strip-wrap").classList.remove("printing");
+    setResultTab("strip");
+    show("screen-result");
+    if(!state.stripUrl) uploadStripForQr();
+  }
+
   /* ---------- câmera ---------- */
   $("start-btn").addEventListener("click", async function(){
     ensureAudio();
@@ -805,29 +1024,16 @@
     $("strip-img").src = stripObjUrl;
     try{ state.stripFile = new File([stripBlob], "tirinha-natal.png", {type:"image/png"}); }
     catch(e){ state.stripFile = null; }
+    state.stripBlob = await canvasBlob(strip, "image/jpeg", 0.92);
 
     state.singleCanvases = shots.map(function(s){ return composeSingle(s, state.filter); });
-    state.singleFiles = [];
-    var grid = $("singles-grid");
-    grid.innerHTML = "";
+    state.singleBlobs = [];
     for(var i=0;i<4;i++){
-      var blob = await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.95);
-      var objUrl = URL.createObjectURL(blob);
-      try{ state.singleFiles.push(new File([blob], "foto-" + (i+1) + ".jpg", {type:"image/jpeg"})); }
-      catch(e){}
-      var cell = document.createElement("div");
-      cell.className = "single-cell";
-      var img = document.createElement("img");
-      img.src = objUrl;
-      img.alt = "Foto " + (i+1);
-      var a = document.createElement("a");
-      a.href = objUrl;
-      a.download = "foto-" + (i+1) + ".jpg";
-      a.textContent = "Baixar foto " + (i+1);
-      cell.appendChild(img);
-      cell.appendChild(a);
-      grid.appendChild(cell);
+      state.singleBlobs.push(await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.92));
     }
+    buildSinglesGrid(state.singleBlobs);
+    state.sessionId = "s" + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36);
+    state.sessionSaved = saveSession(frame);
 
     $("email-input").value = "";
     $("email-msg").textContent = "";
@@ -923,9 +1129,10 @@
     state.stripState = "loading";
     renderQrArea();
     try{
-      var blob = await canvasBlob(state.stripCanvas, "image/jpeg", 0.92);
+      var blob = state.stripBlob || await canvasBlob(state.stripCanvas, "image/jpeg", 0.92);
       state.stripUrl = await uploadBlob(blob, "tirinha-natal.jpg");
       state.stripState = "done";
+      persistSessionUrls();
     }catch(e){
       state.stripState = "error";
     }
@@ -1000,9 +1207,12 @@
     state.singlesState = "loading";
     renderQrArea();
     try{
-      var blobs = [];
-      for(var i=0;i<4;i++){
-        blobs.push(await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.92));
+      var blobs = state.singleBlobs && state.singleBlobs.length === 4
+        ? state.singleBlobs.slice() : [];
+      if(!blobs.length){
+        for(var i=0;i<4;i++){
+          blobs.push(await canvasBlob(state.singleCanvases[i], "image/jpeg", 0.92));
+        }
       }
       var zipBlob = await makeZip(blobs.map(function(b, idx){
         return {name:"foto-" + (idx+1) + ".jpg", blob:b};
@@ -1021,6 +1231,7 @@
         "&z=" + pathOf(zipUrl) +
         "&e=" + encodeURIComponent(expiryLabel(cfg.expiry));
       state.singlesState = "done";
+      persistSessionUrls();
     }catch(e){
       state.singlesState = "error";
     }
@@ -1399,6 +1610,7 @@
 
   /* ---------- init ---------- */
   refreshGuest();
+  cleanupGallery().then(refreshGalleryBtn);
   if(new URLSearchParams(location.search).get("config") === "1"){
     openConfig();
   }
