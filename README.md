@@ -1,13 +1,21 @@
 # Cabine de Natal — Anna & Guto
 
-Photobooth de Natal em uma página só (`index.html`), sem backend.
+Photobooth de Natal em uma página só (`index.html`), pensado pra rodar num
+aparelho fixo na festa (laptop/iPad).
 
-- 4 fotos com countdown, pela câmera do celular/computador (ou upload)
-- Filtro preto & branco vintage ou colorido vintage
-- 3 frames de Natal (clássico vermelho, verde pinheiro, vintage dourado),
-  texto editável e opção de enviar um frame próprio em PNG transparente
-- Download da tirinha em PNG, direto no aparelho
+**Convidado** só vê um toggle — *Frame de Natal* ou *Tirinha normal* — tira
+4 fotos com countdown e, no final, escaneia o QR code pra ver e baixar a
+tirinha no próprio celular.
 
-As fotos nunca saem do aparelho de quem usa: tudo é montado no navegador.
+**Configuração (só a Anna):** abra com `?config=1` no final do link, ou
+segure o título da cabine por 2 segundos. Dá pra definir título, textos,
+tema do frame, ícones (luzinhas/estrelas/neve), filtro, frame próprio em
+PNG transparente e o prazo de expiração do link do QR. Fica salvo no
+aparelho (localStorage); o botão “copiar link com esta configuração” leva
+os ajustes pra outro aparelho.
+
+A tirinha do QR sobe pra um link temporário e sem listagem
+(tmpfiles.org), acessível só por quem tem o QR, e é apagada sozinha no
+prazo configurado (padrão 24h).
 
 Publicado via GitHub Pages: https://annagabriela.github.io/natal-photobooth/
