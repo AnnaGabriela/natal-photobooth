@@ -201,6 +201,8 @@
     <section id="screen-gallery" class="hidden">
       <p class="result-title">Galeria</p>
       <p class="sub">tirinhas dos últimos 7 dias · salvas neste aparelho</p>
+      <button class="btn btn-main hidden" id="gallery-download-all-btn">Baixar tudo · tirinhas + fotos separadas (.zip)</button>
+      <div class="qr-expiry" id="gallery-download-msg" style="text-align:center"></div>
       <div class="gallery-grid" id="gallery-grid"></div>
       <p class="gallery-empty hidden" id="gallery-empty">Nenhuma tirinha salva ainda.</p>
       <button class="btn btn-main" id="gallery-back-btn">Voltar pra cabine</button>
@@ -906,6 +908,7 @@
     all.sort(function(a,b){ return b.ts - a.ts; });
     $("gallery-empty").classList.toggle("hidden", all.length > 0);
     $("gallery-clear-btn").classList.toggle("hidden", all.length === 0);
+    $("gallery-download-all-btn").classList.toggle("hidden", all.length === 0);
     all.forEach(function(rec){
       var card = document.createElement("div");
       card.className = "gallery-card";
@@ -971,6 +974,60 @@
     try{ await idbClear(); }catch(e){}
     renderGallery();
     refreshGalleryBtn();
+  });
+
+  function galleryFolderName(rec, idx){
+    var d = new Date(rec.ts);
+    var pad = function(n){ return String(n).padStart(2, "0"); };
+    var slug = (rec.frameName || "tirinha").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "tirinha";
+    return String(idx+1).padStart(2, "0") + "-" +
+      d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+      "_" + pad(d.getHours()) + pad(d.getMinutes()) + "-" + slug;
+  }
+  function sessionFiles(rec, idx){
+    var folder = galleryFolderName(rec, idx);
+    var files = [];
+    if(rec.stripBlob) files.push({name: folder + "/tirinha.jpg", blob: rec.stripBlob});
+    (rec.singleBlobs || []).forEach(function(blob, i){
+      if(blob) files.push({name: folder + "/foto-" + (i+1) + ".jpg", blob: blob});
+    });
+    return files;
+  }
+  async function downloadGalleryZip(files, sessionCount){
+    var btn = $("gallery-download-all-btn");
+    var msg = $("gallery-download-msg");
+    if(!files.length){ msg.textContent = "Nada pra baixar ainda."; return; }
+    btn.disabled = true;
+    msg.textContent = "Preparando o zip com " + sessionCount +
+      (sessionCount === 1 ? " sessão" : " sessões") + "…";
+    try{
+      var zip = await makeZip(files);
+      var url = URL.createObjectURL(zip);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "cabine-natal-todas-as-fotos.zip";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      msg.textContent = "Zip pronto: " + sessionCount +
+        (sessionCount === 1 ? " sessão, " : " sessões, ") + files.length +
+        " arquivos. Confere nos Downloads / Arquivos. A galeria continua intacta aqui.";
+    }catch(e){
+      msg.textContent = "Não consegui montar o zip. Tenta de novo — nada foi apagado da galeria.";
+    }finally{
+      btn.disabled = false;
+    }
+  }
+  $("gallery-download-all-btn").addEventListener("click", async function(){
+    var all = [];
+    try{ all = await idbAll(); }catch(e){}
+    all.sort(function(a,b){ return a.ts - b.ts; });
+    var files = [];
+    all.forEach(function(rec, idx){ files = files.concat(sessionFiles(rec, idx)); });
+    downloadGalleryZip(files, all.length);
   });
 
   function buildSinglesGrid(blobs){
